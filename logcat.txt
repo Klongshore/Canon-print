@@ -1,0 +1,136 @@
+W/s.nexuslauncher( 1234): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 1 weak references
+E/AppHibernationService(  561): Package io.github.klongshore.flipside is not installed for user 0
+E/AppHibernationService(  561): Package io.github.klongshore.flipside is not installed for any user
+W/gshore.flipside( 2306): Unexpected CPU variant for x86: x86_64.
+W/gshore.flipside( 2306): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+W/ActivityThread( 2306): Package uses different ABI(s) than its instrumentation: package[io.github.klongshore.flipside]: x86_64, null instrumentation[io.github.klongshore.flipside.test]: null, null
+W/gshore.flipside( 2306): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+W/gshore.flipside( 2306): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2496447986])
+W/gshore.flipside( 2306): ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*2496447986:/system/framework/android.test.mock.jar*1452759902])
+W/ziparchive( 2306): Unable to open '/data/app/~~zXiqBrs7lIyJeP4XlGJk6A==/io.github.klongshore.flipside.test-Bq_YOotmGBGxB22GKMmFMQ==/base.dm': No such file or directory
+W/ziparchive( 2306): Unable to open '/data/app/~~zXiqBrs7lIyJeP4XlGJk6A==/io.github.klongshore.flipside.test-Bq_YOotmGBGxB22GKMmFMQ==/base.dm': No such file or directory
+W/ziparchive( 2306): Unable to open '/data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.dm': No such file or directory
+W/ziparchive( 2306): Unable to open '/data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.dm': No such file or directory
+W/gshore.flipside( 2306): ClassLoaderContext shared library size mismatch. Expected=2, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]#PCL[/system/framework/android.test.runner.jar*2496447986]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]}};PCL[/system/framework/android.test.runner.jar*2496447986:/system/framework/android.test.mock.jar*1452759902:/system/framework/android.test.base.jar*724373495:/data/app/~~zXiqBrs7lIyJeP4XlGJk6A==/io.github.klongshore.flipside.test-Bq_YOotmGBGxB22GKMmFMQ==/base.apk*4276090295:/data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk*4141870381])
+W/gshore.flipside( 2306): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2496447986]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]#PCL[/system/framework/android.test.runner.jar*2496447986]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]}};PCL[/system/framework/android.test.runner.jar*2496447986:/system/framework/android.test.mock.jar*1452759902:/system/framework/android.test.base.jar*724373495:/data/app/~~zXiqBrs7lIyJeP4XlGJk6A==/io.github.klongshore.flipside.test-Bq_YOotmGBGxB22GKMmFMQ==/base.apk*4276090295:/data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk*4141870381])
+W/gshore.flipside( 2306): ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*2496447986:/system/framework/android.test.mock.jar*1452759902]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]#PCL[/system/framework/android.test.runner.jar*2496447986]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]}};PCL[/system/framework/android.test.runner.jar*2496447986:/system/framework/android.test.mock.jar*1452759902:/system/framework/android.test.base.jar*724373495:/data/app/~~zXiqBrs7lIyJeP4XlGJk6A==/io.github.klongshore.flipside.test-Bq_YOotmGBGxB22GKMmFMQ==/base.apk*4276090295:/data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk*4141870381])
+W/ziparchive( 2306): Unable to open '/data/app/~~zXiqBrs7lIyJeP4XlGJk6A==/io.github.klongshore.flipside.test-Bq_YOotmGBGxB22GKMmFMQ==/base.dm': No such file or directory
+W/ziparchive( 2306): Unable to open '/data/app/~~zXiqBrs7lIyJeP4XlGJk6A==/io.github.klongshore.flipside.test-Bq_YOotmGBGxB22GKMmFMQ==/base.dm': No such file or directory
+W/ziparchive( 2306): Unable to open '/data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.dm': No such file or directory
+W/ziparchive( 2306): Unable to open '/data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.dm': No such file or directory
+W/s.nexuslauncher( 1234): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 1 weak references
+W/ogle.android.as( 1492): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 1 weak references
+W/gshore.flipside( 2306): Opening an oat file without a class loader. Are you using the deprecated DexFile APIs?
+W/AllAppsList( 1234): updatePromiseInstallInfo: no Activities matched updated package, removing all apps from package=io.github.klongshore.flipside.test
+W/gshore.flipside( 2306): Accessing hidden method Landroid/os/MessageQueue;->next()Landroid/os/Message; (unsupported, reflection, allowed)
+W/gshore.flipside( 2306): Accessing hidden field Landroid/os/MessageQueue;->mMessages:Landroid/os/Message; (unsupported, reflection, allowed)
+W/gshore.flipside( 2306): Accessing hidden method Landroid/os/Message;->recycleUnchecked()V (unsupported, reflection, allowed)
+W/s.nexuslauncher( 1234): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 1 weak references
+W/gle.android.gms( 1452): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 1 weak references
+W/gshore.flipside( 2306): Verification of void androidx.lifecycle.SavedStateHandleAttacher.onStateChanged(androidx.lifecycle.LifecycleOwner, androidx.lifecycle.Lifecycle$Event) took 198.072ms (333.21 bytecodes/s) (3648B approximate peak alloc)
+W/gshore.flipside( 2306): Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (unsupported, reflection, allowed)
+W/ziparchive(  561): Unable to open '/data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.dm': No such file or directory
+W/InputManager-JNI(  561): Input channel object 'ad400f6 Splash Screen io.github.klongshore.flipside (client)' was disposed without first being removed with the input manager!
+W/PackageConfigPersister(  561): App-specific configuration not found for packageName: io.github.klongshore.flipside and userId: 0
+W/gshore.flipside( 2306): Accessing hidden method Landroid/view/ViewTreeObserver;->dispatchOnScrollChanged()V (unsupported, reflection, allowed)
+W/gshore.flipside( 2306): Suspending all threads took: 8.876ms
+W/ndroid.systemui(  934): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 2 weak references
+W/gle.android.gms( 1452): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 1 weak references
+W/ndroid.settings( 1106): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 1 weak references
+W/e.flipside.test( 3370): Unexpected CPU variant for x86: x86_64.
+W/e.flipside.test( 3370): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+W/ziparchive( 3370): Unable to open '/data/app/~~zXiqBrs7lIyJeP4XlGJk6A==/io.github.klongshore.flipside.test-Bq_YOotmGBGxB22GKMmFMQ==/base.dm': No such file or directory
+W/ziparchive( 3370): Unable to open '/data/app/~~zXiqBrs7lIyJeP4XlGJk6A==/io.github.klongshore.flipside.test-Bq_YOotmGBGxB22GKMmFMQ==/base.dm': No such file or directory
+W/InputManager-JNI(  561): Input channel object '14a4a96 io.github.klongshore.flipside/io.github.klongshore.flipside.MainActivity (client)' was disposed without first being removed with the input manager!
+W/ActivityTaskManager(  561): Duplicate finish request for r=ActivityRecord{749089b u0 io.github.klongshore.flipside.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t9 f}}
+W/ForegroundServiceTypeLoggerModule(  561): Logger should be tracking FGS types correctly for UID 10209 in package io.github.klongshore.flipside
+W/ForegroundServiceTypeLoggerModule(  561): Logger should be tracking FGS types correctly for UID 10209 in package io.github.klongshore.flipside
+W/ForegroundServiceTypeLoggerModule(  561): Logger should be tracking FGS types correctly for UID 10209 in package io.github.klongshore.flipside
+W/InputManager-JNI(  561): Input channel object '48a5329 Splash Screen io.github.klongshore.flipside.test (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  561): Input channel object '891eece io.github.klongshore.flipside.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+W/ziparchive(  561): Unable to open '/data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.dm': No such file or directory
+W/InputManager-JNI(  561): Input channel object '56ce760 Splash Screen io.github.klongshore.flipside (client)' was disposed without first being removed with the input manager!
+W/PackageConfigPersister(  561): App-specific configuration not found for packageName: io.github.klongshore.flipside and userId: 0
+W/.apps.wellbeing( 1391): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PrintSpooler/PrintSpooler.apk' with 1 weak references
+W/gle.android.gms( 1452): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 1 weak references
+W/ziparchive(  561): Unable to open '/data/app/~~zXiqBrs7lIyJeP4XlGJk6A==/io.github.klongshore.flipside.test-Bq_YOotmGBGxB22GKMmFMQ==/base.dm': No such file or directory
+W/InputManager-JNI(  561): Input channel object '4c54c11 Splash Screen io.github.klongshore.flipside.test (client)' was disposed without first being removed with the input manager!
+W/PackageConfigPersister(  561): App-specific configuration not found for packageName: io.github.klongshore.flipside.test and userId: 0
+W/InputManager-JNI(  561): Input channel object '96048f2 io.github.klongshore.flipside/io.github.klongshore.flipside.MainActivity (client)' was disposed without first being removed with the input manager!
+W/ActivityTaskManager(  561): Duplicate finish request for r=ActivityRecord{5785448 u0 io.github.klongshore.flipside.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t11 f}}
+W/ziparchive(  561): Unable to open '/data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.dm': No such file or directory
+W/InputManager-JNI(  561): Input channel object 'c7ca283 Splash Screen io.github.klongshore.flipside (client)' was disposed without first being removed with the input manager!
+W/PackageConfigPersister(  561): App-specific configuration not found for packageName: io.github.klongshore.flipside and userId: 0
+W/InputManager-JNI(  561): Input channel object 'abcae74 io.github.klongshore.flipside.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+W/PackageConfigPersister(  561): App-specific configuration not found for packageName: io.github.klongshore.flipside and userId: 0
+W/PackageConfigPersister(  561): App-specific configuration not found for packageName: io.github.klongshore.flipside and userId: 0
+W/.apps.wellbeing( 1391): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 1 weak references
+W/gshore.flipside( 2306): Cleared Reference was only reachable from finalizer (only reported once)
+W/gle.android.gms( 1452): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 1 weak references
+E/NotificationService(  561): Package enqueue rate is 6.1687713. Shedding 0|io.github.klongshore.flipside|1|null|10209. package=io.github.klongshore.flipside
+W/gle.android.gms( 1452): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 1 weak references
+E/NotificationService(  561): Package enqueue rate is 5.3846383. Shedding 0|io.github.klongshore.flipside|1|null|10209. package=io.github.klongshore.flipside
+W/gle.android.gms( 1452): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 1 weak references
+W/.apps.wellbeing( 1391): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 1 weak references
+E/NotificationService(  561): Package enqueue rate is 5.5047846. Shedding 0|io.github.klongshore.flipside|1|null|10209. package=io.github.klongshore.flipside
+W/ndroid.systemui(  934): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~zXiqBrs7lIyJeP4XlGJk6A==/io.github.klongshore.flipside.test-Bq_YOotmGBGxB22GKMmFMQ==/base.apk' with 2 weak references
+W/ndroid.settings( 1106): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 1 weak references
+E/NotificationService(  561): Package enqueue rate is 5.177695. Shedding 0|io.github.klongshore.flipside|1|null|10209. package=io.github.klongshore.flipside
+E/NotificationService(  561): Package enqueue rate is 5.258625. Shedding 0|io.github.klongshore.flipside|1|null|10209. package=io.github.klongshore.flipside
+W/ForegroundServiceTypeLoggerModule(  561): Logger should be tracking FGS types correctly for UID 10209 in package io.github.klongshore.flipside
+W/ForegroundServiceTypeLoggerModule(  561): Logger should be tracking FGS types correctly for UID 10209 in package io.github.klongshore.flipside
+W/ForegroundServiceTypeLoggerModule(  561): Logger should be tracking FGS types correctly for UID 10209 in package io.github.klongshore.flipside
+W/.apps.wellbeing( 1391): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PrintSpooler/PrintSpooler.apk' with 1 weak references
+W/.apps.wellbeing( 1391): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 1 weak references
+W/ziparchive(  561): Unable to open '/data/app/~~zXiqBrs7lIyJeP4XlGJk6A==/io.github.klongshore.flipside.test-Bq_YOotmGBGxB22GKMmFMQ==/base.dm': No such file or directory
+W/InputManager-JNI(  561): Input channel object '9447ba4 Splash Screen io.github.klongshore.flipside.test (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  561): Input channel object '328f45c io.github.klongshore.flipside/io.github.klongshore.flipside.MainActivity (client)' was disposed without first being removed with the input manager!
+W/ActivityTaskManager(  561): Duplicate finish request for r=ActivityRecord{d66835b u0 io.github.klongshore.flipside.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t13 f}}
+W/InputManager-JNI(  561): Input channel object '8a32f28 io.github.klongshore.flipside.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+W/ziparchive(  561): Unable to open '/data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.dm': No such file or directory
+W/InputManager-JNI(  561): Input channel object 'f07718 Splash Screen io.github.klongshore.flipside (client)' was disposed without first being removed with the input manager!
+W/PackageConfigPersister(  561): App-specific configuration not found for packageName: io.github.klongshore.flipside and userId: 0
+W/ziparchive(  561): Unable to open '/data/app/~~zXiqBrs7lIyJeP4XlGJk6A==/io.github.klongshore.flipside.test-Bq_YOotmGBGxB22GKMmFMQ==/base.dm': No such file or directory
+W/InputManager-JNI(  561): Input channel object 'c01ecc4 io.github.klongshore.flipside/io.github.klongshore.flipside.MainActivity (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  561): Input channel object 'cbf0d85 Splash Screen io.github.klongshore.flipside.test (client)' was disposed without first being removed with the input manager!
+W/ActivityTaskManager(  561): Duplicate finish request for r=ActivityRecord{b2e5c8e u0 io.github.klongshore.flipside.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t15 f}}
+W/InputManager-JNI(  561): Input channel object '1f762e8 io.github.klongshore.flipside.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+W/ziparchive(  561): Unable to open '/data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.dm': No such file or directory
+W/InputManager-JNI(  561): Input channel object 'b0288f5 Splash Screen io.github.klongshore.flipside (client)' was disposed without first being removed with the input manager!
+W/PackageConfigPersister(  561): App-specific configuration not found for packageName: io.github.klongshore.flipside and userId: 0
+E/NotificationService(  561): Package enqueue rate is 5.997283. Shedding 0|io.github.klongshore.flipside|1|null|10209. package=io.github.klongshore.flipside
+E/NotificationService(  561): Package enqueue rate is 6.3123474. Shedding 0|io.github.klongshore.flipside|1|null|10209. package=io.github.klongshore.flipside
+W/InputManager-JNI(  561): Input channel object '6b25ba2 io.github.klongshore.flipside/io.github.klongshore.flipside.MainActivity (client)' was disposed without first being removed with the input manager!
+W/ziparchive(  561): Unable to open '/data/app/~~zXiqBrs7lIyJeP4XlGJk6A==/io.github.klongshore.flipside.test-Bq_YOotmGBGxB22GKMmFMQ==/base.dm': No such file or directory
+W/ActivityTaskManager(  561): Duplicate finish request for r=ActivityRecord{8963a6 u0 io.github.klongshore.flipside.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t17 f}}
+W/InputManager-JNI(  561): Input channel object 'fd40583 Splash Screen io.github.klongshore.flipside.test (client)' was disposed without first being removed with the input manager!
+W/ForegroundServiceTypeLoggerModule(  561): Logger should be tracking FGS types correctly for UID 10209 in package io.github.klongshore.flipside
+W/ForegroundServiceTypeLoggerModule(  561): Logger should be tracking FGS types correctly for UID 10209 in package io.github.klongshore.flipside
+W/ForegroundServiceTypeLoggerModule(  561): Logger should be tracking FGS types correctly for UID 10209 in package io.github.klongshore.flipside
+W/ziparchive(  561): Unable to open '/data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.dm': No such file or directory
+W/InputManager-JNI(  561): Input channel object 'dd635fd Splash Screen io.github.klongshore.flipside (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  561): Input channel object 'c2d062e io.github.klongshore.flipside.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+W/PackageConfigPersister(  561): App-specific configuration not found for packageName: io.github.klongshore.flipside and userId: 0
+E/NotificationService(  561): Package enqueue rate is 6.4780993. Shedding 0|io.github.klongshore.flipside|1|null|10209. package=io.github.klongshore.flipside
+E/NotificationService(  561): Package enqueue rate is 6.757136. Shedding 0|io.github.klongshore.flipside|1|null|10209. package=io.github.klongshore.flipside
+E/NotificationService(  561): Package enqueue rate is 6.5916495. Shedding 0|io.github.klongshore.flipside|1|null|10209. package=io.github.klongshore.flipside
+W/.apps.wellbeing( 1391): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.apk' with 1 weak references
+W/ziparchive(  561): Unable to open '/data/app/~~zXiqBrs7lIyJeP4XlGJk6A==/io.github.klongshore.flipside.test-Bq_YOotmGBGxB22GKMmFMQ==/base.dm': No such file or directory
+W/InputManager-JNI(  561): Input channel object 'afc41bb io.github.klongshore.flipside/io.github.klongshore.flipside.MainActivity (client)' was disposed without first being removed with the input manager!
+W/ActivityTaskManager(  561): Duplicate finish request for r=ActivityRecord{7a2c10 u0 io.github.klongshore.flipside.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t19 f}}
+W/InputManager-JNI(  561): Input channel object 'd3b96c5 Splash Screen io.github.klongshore.flipside.test (client)' was disposed without first being removed with the input manager!
+W/ziparchive(  561): Unable to open '/data/app/~~XDHp9uJ0ijVm5SqqmPg99Q==/io.github.klongshore.flipside-hZFR8IOGs5D5wsWdnpoZkw==/base.dm': No such file or directory
+W/InputManager-JNI(  561): Input channel object 'f989079 io.github.klongshore.flipside.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  561): Input channel object '6b1f093 Splash Screen io.github.klongshore.flipside (client)' was disposed without first being removed with the input manager!
+W/ForegroundServiceTypeLoggerModule(  561): Logger should be tracking FGS types correctly for UID 10209 in package io.github.klongshore.flipside
+W/ForegroundServiceTypeLoggerModule(  561): Logger should be tracking FGS types correctly for UID 10209 in package io.github.klongshore.flipside
+W/ForegroundServiceTypeLoggerModule(  561): Logger should be tracking FGS types correctly for UID 10209 in package io.github.klongshore.flipside
+W/PackageConfigPersister(  561): App-specific configuration not found for packageName: io.github.klongshore.flipside and userId: 0
+E/NotificationService(  561): Package enqueue rate is 5.733247. Shedding 0|io.github.klongshore.flipside|1|null|10209. package=io.github.klongshore.flipside
+W/ziparchive(  561): Unable to open '/data/app/~~zXiqBrs7lIyJeP4XlGJk6A==/io.github.klongshore.flipside.test-Bq_YOotmGBGxB22GKMmFMQ==/base.dm': No such file or directory
+W/InputManager-JNI(  561): Input channel object 'e692131 Splash Screen io.github.klongshore.flipside.test (client)' was disposed without first being removed with the input manager!
+W/InputManager-JNI(  561): Input channel object '4082483 io.github.klongshore.flipside/io.github.klongshore.flipside.MainActivity (client)' was disposed without first being removed with the input manager!
+W/ForegroundServiceTypeLoggerModule(  561): Logger should be tracking FGS types correctly for UID 10209 in package io.github.klongshore.flipside
+W/ForegroundServiceTypeLoggerModule(  561): Logger should be tracking FGS types correctly for UID 10209 in package io.github.klongshore.flipside
+W/ForegroundServiceTypeLoggerModule(  561): Logger should be tracking FGS types correctly for UID 10209 in package io.github.klongshore.flipside
+W/InputManager-JNI(  561): Input channel object '1a9388f io.github.klongshore.flipside.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity (client)' was disposed without first being removed with the input manager!
