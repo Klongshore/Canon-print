@@ -1,6 +1,6 @@
 #!/bin/bash
 # Runs the device tests on an emulator against the pretend printer and scanner.
-API=$1; OUT=/tmp/device; mkdir -p $OUT/shots $OUT/printed
+API=$1; PART=$2; OUT=/tmp/device; mkdir -p $OUT/shots $OUT/printed
 SDK=$ANDROID_HOME; export PATH=$SDK/cmdline-tools/latest/bin:$SDK/platform-tools:$SDK/emulator:$PATH
 sudo chmod 666 /dev/kvm
 export ANDROID_AVD_HOME=/tmp/avd; mkdir -p $ANDROID_AVD_HOME
@@ -16,9 +16,12 @@ SCAN=$!
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk; adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 P=io.github.klongshore.flipside
 adb logcat -c
-timeout 900 adb shell am instrument -w $P.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee $OUT/result.txt | tail -60 | cut -c1-300
+if [ "$PART" != extras ]; then
+timeout 480 adb shell am instrument -w -e numShards 2 -e shardIndex $PART $P.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee $OUT/result.txt | tail -60 | cut -c1-300
 adb logcat -d -v brief '*:W' | grep -iE 'AndroidRuntime|flipside|PrintSpooler' | tail -300 > $OUT/logcat.txt
 adb pull /sdcard/Android/data/$P/files/shots $OUT/ > /dev/null 2>&1
+kill $SCAN; grep -q '^OK (' $OUT/result.txt; exit
+fi
 # The same pictures in the shape of a tablet, in the dark.
 adb shell wm size 1600x2560; adb shell wm density 280; adb shell cmd uimode night yes; adb shell rm -rf /sdcard/Android/data/$P/files/shots
 timeout 200 adb shell am instrument -w -e class "$P.DeviceTest#homeScreen_opened_showsThePrinterIsReady,$P.DeviceTest#fivePhotos_sharedAndPrintedTwoSided_useThreeSheets,$P.DeviceTest#statusScreen_opened_showsInkLevels" $P.test/androidx.test.runner.AndroidJUnitRunner | tee $OUT/result-tablet.txt | tail -5
@@ -30,4 +33,4 @@ BT=$(ls -d $SDK/build-tools/* | sort -V | tail -1); keytool -genkeypair -keystor
 $BT/apksigner sign --ks /tmp/t.jks --ks-pass pass:testing --out /tmp/r.apk app/build/outputs/apk/release/app-release-unsigned.apk
 adb install /tmp/r.apk; python3 ci/walk_release.py $OUT/shots | tee $OUT/release.txt; W=${PIPESTATUS[0]}
 kill $SCAN; sleep 1
-grep -q '^OK (' $OUT/result.txt && grep -q '^OK (' $OUT/result-tablet.txt && [ $W = 0 ]
+grep -q '^OK (' $OUT/result-tablet.txt && [ $W = 0 ]
