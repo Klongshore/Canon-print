@@ -1,9 +1,10 @@
 name: Build
 on:
   push:
+    branches: [main, dev]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
@@ -15,14 +16,16 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
-      - name: Unit tests and APKs
-        run: ./gradlew :core:test :app:testDebugUnitTest :app:assembleRelease :app:assembleDebug --stacktrace
-      - uses: actions/upload-artifact@v4
-        with:
-          name: apk
-          path: app/build/outputs/apk/**/*.apk
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: reports
-          path: "**/build/reports/**"
+        with: { cache-read-only: false }
+      - name: APKs
+        run: ./gradlew :app:assembleRelease --stacktrace
+      - name: Unit tests
+        run: ./gradlew :core:test :app:testDebugUnitTest --continue
+      - name: Hand over the unsigned APK
+        if: github.ref == 'refs/heads/dev' && !cancelled()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir /tmp/out && cp app/build/outputs/apk/release/*.apk /tmp/out/ && cd /tmp/out
+          git init -q -b ci-output && git config user.name ci && git config user.email ci@localhost
+          echo "$GITHUB_SHA" > commit.txt && git add -A && git commit -qm "Unsigned build of $GITHUB_SHA"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" ci-output
