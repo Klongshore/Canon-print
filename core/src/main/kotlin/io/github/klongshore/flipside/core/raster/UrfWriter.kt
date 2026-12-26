@@ -65,8 +65,10 @@ class UrfWriter(private val out: OutputStream, pageCount: Int) {
             flush()
         }
 
-        private fun same(data: ByteArray, at: Int): Boolean =
-            java.util.Arrays.equals(previous, 0, stride, data, at, at + stride)
+        private fun same(data: ByteArray, at: Int): Boolean {
+            for (i in 0 until stride) if (previous[i] != data[at + i]) return false
+            return true
+        }
 
         private fun flush() {
             if (repeats == 0) return

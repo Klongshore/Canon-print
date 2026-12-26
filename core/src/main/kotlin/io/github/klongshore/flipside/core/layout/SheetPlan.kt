@@ -1,7 +1,7 @@
 package io.github.klongshore.flipside.core.layout
 
 /** One sheet of paper. The numbers are sides of the document from 0; null is a blank side. */
-data class Sheet(val front: Int, val back: Int?)
+data class Sheet(val front: Int?, val back: Int?)
 
 object SheetPlanner {
     /** Pairs [sides] into sheets and repeats the whole set for each copy, so copies come out collated. */
@@ -18,6 +18,25 @@ object SheetPlanner {
         if (pagesPerJob <= 0) return listOf(sheets)
         return sheets.chunked(maxOf(1, if (duplex) pagesPerJob / 2 else pagesPerJob))
     }
+}
+
+/**
+ * Two-sided printing without the printer's help: all the fronts, then the same stack again for the
+ * backs. The MX920 delivers paper printed side up and feeds the top sheet of the cassette first, so
+ * with the fronts printed last to first the stack goes back in exactly as it came out.
+ */
+object GuidedFlip {
+    fun fronts(sheets: List<Sheet>, lastFirst: Boolean = true): List<Sheet> =
+        sheets.map { Sheet(it.front, null) }.let { if (lastFirst) it.reversed() else it }
+
+    /** A sheet without a back still goes through, so that the rest of the stack stays in step. */
+    fun backs(sheets: List<Sheet>): List<Sheet> = sheets.map { Sheet(it.back, null) }
+
+    /**
+     * Whether to turn the backs by 180 degrees. The edge that led on the first pass trails on the
+     * second, so a page bound on the long edge has to be turned to end up the same way up.
+     */
+    fun turnsBack(duplex: Duplex, opposite: Boolean = false): Boolean = (duplex == Duplex.LONG_EDGE) != opposite
 }
 
 object PageRange {

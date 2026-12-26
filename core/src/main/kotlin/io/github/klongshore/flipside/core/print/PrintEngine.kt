@@ -134,9 +134,10 @@ class PrintEngine(
     ) {
         val duplex = settings.duplex != Duplex.OFF
         val pages: List<SidePlan> = batch.flatMap { sheet ->
-            val front = sides[sheet.front]
+            val blank = sides[0].copy(cells = emptyList())
+            val front = sheet.front?.let { sides[it] } ?: blank
             if (!duplex) listOf(front) else {
-                val back = sheet.back?.let { sides[it] } ?: front.copy(cells = emptyList())
+                val back = sheet.back?.let { sides[it] } ?: blank
                 listOf(front, if (turn) back.turned() else back)
             }
         }
