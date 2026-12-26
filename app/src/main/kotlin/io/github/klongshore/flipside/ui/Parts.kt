@@ -124,7 +124,8 @@ fun Stepper(label: String, value: Int, range: IntRange, step: Int = 1, name: (In
 fun <T> Segments(options: List<T>, selected: T, name: (T) -> String, enabled: (T) -> Boolean = { true }, onSelect: (T) -> Unit) =
     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
         options.forEachIndexed { i, o ->
-            SegmentedButton(o == selected, { onSelect(o) }, SegmentedButtonDefaults.itemShape(i, options.size), enabled = enabled(o)) { Text(name(o), maxLines = 2) }
+            SegmentedButton(o == selected, { onSelect(o) }, SegmentedButtonDefaults.itemShape(i, options.size), enabled = enabled(o),
+                icon = { if (options.size < 3) SegmentedButtonDefaults.Icon(o == selected) }) { Text(name(o), maxLines = 2) }
         }
     }
 

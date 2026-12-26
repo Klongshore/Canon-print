@@ -45,7 +45,7 @@ fun ProgressScreen(back: () -> Unit) {
                 else LinearProgressIndicator({ p.sheetsSent.toFloat() / p.sheetsTotal }, Modifier.fillMaxWidth())
                 Note(if (p.waiting) "Waiting for the printer to finish this part" else "Sending to the printer")
                 p.problems.forEach { Panel(attention = true) { Text(PrinterMessages.describe(it)) } }
-                Note("The printer pauses between the two sides so the ink can dry. Leave the sheet where it is.")
+                if (s.printerTurns) Note("The printer pauses between the two sides so the ink can dry. Leave the sheet where it is.")
                 OutlinedButton({ runner.cancel() }) { Text("Cancel print") }
             }
             is PrintState.TurnStack -> {

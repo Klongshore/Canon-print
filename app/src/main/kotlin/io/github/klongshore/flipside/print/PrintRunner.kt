@@ -33,7 +33,7 @@ enum class Pass { ONLY, FRONTS, BACKS }
 
 sealed interface PrintState {
     data object Idle : PrintState
-    data class Working(val title: String, val pass: Pass, val progress: PrintProgress) : PrintState
+    data class Working(val title: String, val pass: Pass, val progress: PrintProgress, val printerTurns: Boolean = false) : PrintState
     /** The fronts are done, and the stack has to go back into the cassette. */
     data class TurnStack(val title: String, val sheets: Int) : PrintState
     data class Stopped(val title: String, val message: String, val done: Int, val total: Int, val pass: Pass) : PrintState
@@ -157,7 +157,7 @@ class PrintRunner(private val context: Context, private val prefs: Prefs, privat
                 withContext(Dispatchers.IO) {
                     e.print(request.title, sides, sheets, settings, renderer, next) { p ->
                         at = p.sheetsSent
-                        scope.launch { if (engine === e) show(request, PrintState.Working(request.title, pass, p)) }
+                        scope.launch { if (engine === e) show(request, PrintState.Working(request.title, pass, p, settings.duplex != Duplex.OFF)) }
                     }
                 }
                 engine = null
