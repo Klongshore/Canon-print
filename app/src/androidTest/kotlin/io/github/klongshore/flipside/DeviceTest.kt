@@ -58,8 +58,11 @@ class DeviceTest {
     private fun await(text: String, seconds: Int = 60) = rule.waitUntilAtLeastOneExists(hasText(text, substring = true), seconds * 1000L)
     private fun tap(text: String) = rule.onNode(hasText(text) and hasClickAction()).performClick()
 
-    private fun send(action: String, type: String, files: List<File>) = context.startActivity(
-        Intent(action).setClass(context, MainActivity::class.java).setType(type).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).apply {
+    /** Delivers a share to the running screen, the way Android does when the app is already open. */
+    private fun deliver(intent: Intent) = rule.runOnUiThread { instrumentation.callActivityOnNewIntent(rule.activity, intent) }
+
+    private fun send(action: String, type: String, files: List<File>) = deliver(
+        Intent(action).setClass(context, MainActivity::class.java).setType(type).apply {
             if (files.size == 1) putExtra(Intent.EXTRA_STREAM, Uri.fromFile(files[0])) else putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(files.map { Uri.fromFile(it) }))
         })
 
@@ -194,7 +197,7 @@ class DeviceTest {
 
     /** Goes through Android's own print screen, the way Chrome or Gmail would. */
     @Test fun webPage_printedFromAndroidsPrintMenu_arrivesTwoSided() {
-        context.startActivity(Intent(Intent.ACTION_SEND).setClass(context, MainActivity::class.java).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "http://10.0.2.2:6310/page").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        deliver(Intent(Intent.ACTION_SEND).setClass(context, MainActivity::class.java).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "http://10.0.2.2:6310/page"))
         rule.waitUntil(60_000) { rule.onAllNodes(hasText("Print") and hasClickAction() and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
         shot("web"); tap("Print")
         val spooler = "com.android.printspooler"

@@ -106,7 +106,7 @@ fun PrintScreen(model: MainModel, back: () -> Unit) {
 }
 
 @Composable
-private fun Sheets(d: Draft, sheets: List<Sheet>, height: Int, onPicture: (Int) -> Unit) {
+private fun Sheets(d: Draft, sheets: List<Sheet>, tallest: Int, onPicture: (Int) -> Unit) {
     val pages = d.selected.orEmpty()
     // The same files stay open while only the settings change.
     val previewer by produceState<Previewer?>(null, d.pdf, d.pictures, d.range) {
@@ -115,19 +115,21 @@ private fun Sheets(d: Draft, sheets: List<Sheet>, height: Int, onPicture: (Int) 
         // Closing waits for a drawing in progress, so it mustn't hold up the screen.
         awaitDispose { if (p != null) CoroutineScope(Dispatchers.IO).launch { p.close() } }
     }
-    if (pages.isEmpty()) { Box(Modifier.fillMaxWidth().height(height.dp), contentAlignment = Alignment.Center) { Note("Check the page range") }; return }
+    if (pages.isEmpty()) { Box(Modifier.fillMaxWidth().height(tallest.dp), contentAlignment = Alignment.Center) { Note("Check the page range") }; return }
     val sides = remember(d.sizes, d.settings) { Placement.sides(d.sizes, d.settings, PREVIEW_DPI) }
+    // As large as fits, with the front and back of one sheet in view together.
+    BoxWithConstraints { val shown = d.settings.paper.run { minOf(tallest.toFloat(), (maxWidth.value - 48) / (if (d.settings.duplex != Duplex.OFF) 2 else 1) * this.height / this.width).toInt() }
     LazyRow(contentPadding = PaddingValues(20.dp), horizontalArrangement = Arrangement.spacedBy(28.dp), modifier = Modifier.fillMaxWidth()) {
         itemsIndexed(sheets) { i, sheet ->
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    SidePreview(previewer, sheet.front?.let { sides.getOrNull(it) }, d, height, "Sheet ${i + 1}, front", onPicture)
-                    if (d.settings.duplex != Duplex.OFF) SidePreview(previewer, sheet.back?.let { sides.getOrNull(it) }, d, height, "Sheet ${i + 1}, back", onPicture)
+                    SidePreview(previewer, sheet.front?.let { sides.getOrNull(it) }, d, shown, "Sheet ${i + 1}, front", onPicture)
+                    if (d.settings.duplex != Duplex.OFF) SidePreview(previewer, sheet.back?.let { sides.getOrNull(it) }, d, shown, "Sheet ${i + 1}, back", onPicture)
                 }
                 Text(if (d.settings.duplex != Duplex.OFF) "Sheet ${i + 1}: front and back" else "Sheet ${i + 1}", style = MaterialTheme.typography.labelLarge)
             }
         }
-    }
+    } }
 }
 
 @Composable

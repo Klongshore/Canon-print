@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.lifecycleScope
 import io.github.klongshore.flipside.data.PrinterFinder
 import io.github.klongshore.flipside.data.PrinterStatus
 import io.github.klongshore.flipside.data.SavedPrinter
@@ -24,7 +25,7 @@ import kotlinx.coroutines.launch
 fun FindScreen(back: () -> Unit) {
     val context = LocalContext.current
     val app = context.flipside
-    val scope = rememberCoroutineScope()
+    val scope = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycleScope
     val found = remember { mutableStateListOf<SavedPrinter>() }
     var typed by rememberSaveable { mutableStateOf("") }
     var checking by remember { mutableStateOf(false) }

@@ -109,7 +109,8 @@ fun PagesScreen(model: MainModel, back: () -> Unit, go: (String) -> Unit) {
     val context = LocalContext.current
     val runner = context.flipside.scanning
     val pages by runner.pages.collectAsStateWithLifecycle()
-    val scope = rememberCoroutineScope()
+    // Saving goes on when the screen is left, so that no file ends up half written.
+    val scope = context.flipside.scope
     var editing by remember { mutableStateOf<Int?>(null) }
     var saving by rememberSaveable { mutableStateOf(false) }
     var sharing by rememberSaveable { mutableStateOf(false) }

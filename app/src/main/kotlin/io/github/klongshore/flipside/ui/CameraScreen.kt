@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.lifecycleScope
 import androidx.core.content.FileProvider
 import io.github.klongshore.flipside.core.output.ScannedPage
 import io.github.klongshore.flipside.core.scan.Corners
@@ -44,7 +45,7 @@ import kotlin.math.hypot
 fun CameraScreen(back: () -> Unit, done: () -> Unit) {
     val context = LocalContext.current
     val runner = context.flipside.scanning
-    val scope = rememberCoroutineScope()
+    val scope = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycleScope
     var path by rememberSaveable { mutableStateOf<String?>(null) }
     var photo by remember { mutableStateOf<Bitmap?>(null) }
     var corners by remember { mutableStateOf(Corners.WHOLE) }
