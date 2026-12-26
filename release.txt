@@ -1,0 +1,7 @@
+tapped Find printer
+tapped Address
+tapped Start the test
+tapped Print the test sheet
+tapped Scan
+tapped Scan
+release build OK
