@@ -135,17 +135,19 @@ class FlipsidePrintService : PrintService() {
         fun paperFor(size: MediaSize?): PaperSize = PaperSize.entries.firstOrNull { mediaSize(it).id == size?.id }
             ?: size?.let { PaperSize.closestTo(it.widthMils * 254 / 100, it.heightMils * 254 / 100) } ?: PaperSize.LETTER
 
+        fun duplexMode(duplex: Duplex) = when (duplex) {
+            Duplex.OFF -> PrintAttributes.DUPLEX_MODE_NONE
+            Duplex.LONG_EDGE -> PrintAttributes.DUPLEX_MODE_LONG_EDGE
+            Duplex.SHORT_EDGE -> PrintAttributes.DUPLEX_MODE_SHORT_EDGE
+        }
+
         fun capabilities(id: PrinterId, settings: AppSettings): PrinterCapabilitiesInfo {
             val b = PrinterCapabilitiesInfo.Builder(id)
             for (paper in PaperSize.entries) b.addMediaSize(mediaSize(paper), paper == settings.print.paper)
             b.addResolution(Resolution("600", "600 dpi", 600, 600), true)
             b.setColorModes(PrintAttributes.COLOR_MODE_COLOR or PrintAttributes.COLOR_MODE_MONOCHROME,
                 if (settings.print.color) PrintAttributes.COLOR_MODE_COLOR else PrintAttributes.COLOR_MODE_MONOCHROME)
-            b.setDuplexModes(PrintAttributes.DUPLEX_MODE_NONE or PrintAttributes.DUPLEX_MODE_LONG_EDGE or PrintAttributes.DUPLEX_MODE_SHORT_EDGE, when (settings.print.duplex) {
-                Duplex.OFF -> PrintAttributes.DUPLEX_MODE_NONE
-                Duplex.LONG_EDGE -> PrintAttributes.DUPLEX_MODE_LONG_EDGE
-                Duplex.SHORT_EDGE -> PrintAttributes.DUPLEX_MODE_SHORT_EDGE
-            })
+            b.setDuplexModes(PrintAttributes.DUPLEX_MODE_NONE or PrintAttributes.DUPLEX_MODE_LONG_EDGE or PrintAttributes.DUPLEX_MODE_SHORT_EDGE, duplexMode(settings.print.duplex))
             // The widest margins the printer needs: 6.4 mm at the sides, 5 mm at the top and bottom.
             b.setMinMargins(PrintAttributes.Margins(252, 197, 248, 197))
             return b.build()

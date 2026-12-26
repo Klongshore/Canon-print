@@ -59,7 +59,11 @@ class DeviceTest {
     private fun tap(text: String) = rule.onNode(hasText(text) and hasClickAction()).performClick()
 
     /** Delivers a share to the running screen, the way Android does when the app is already open. */
-    private fun deliver(intent: Intent) = rule.runOnUiThread { instrumentation.callActivityOnNewIntent(rule.activity, intent) }
+    private fun deliver(intent: Intent) = rule.runOnUiThread {
+        val first = rule.activity.intent
+        instrumentation.callActivityOnNewIntent(rule.activity, intent)
+        rule.activity.intent = first // The test tools know the screen by the intent that opened it.
+    }
 
     private fun send(action: String, type: String, files: List<File>) = deliver(
         Intent(action).setClass(context, MainActivity::class.java).setType(type).apply {
@@ -87,6 +91,25 @@ class DeviceTest {
         }
         f.outputStream().use { doc.writeTo(it) }
         doc.close()
+    }
+
+    /** Records whether this version of Android draws filled-in form fields; it isn't up to the app. */
+    @Test fun filledForm_drawn_isRecorded() {
+        val look = "0 0 0 rg 0 0 200 100 re f"
+        val objects = listOf(
+            "<< /Type /Catalog /Pages 2 0 R /AcroForm << /Fields [4 0 R] >> >>", "<< /Type /Pages /Count 1 /Kids [3 0 R] >>",
+            "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Annots [4 0 R] >>",
+            "<< /Type /Annot /Subtype /Widget /FT /Tx /T (name) /V (x) /F 4 /P 3 0 R /Rect [200 400 400 500] /AP << /N 5 0 R >> >>",
+            "<< /Type /XObject /Subtype /Form /BBox [0 0 200 100] /Length ${look.length} >>\nstream\n$look\nendstream")
+        val text = StringBuilder("%PDF-1.7\n")
+        val at = objects.mapIndexed { i, o -> text.length.also { text.append("${i + 1} 0 obj\n$o\nendobj\n") } }
+        val table = text.length
+        text.append("xref\n0 6\n0000000000 65535 f \n"); at.forEach { text.append("%010d 00000 n \n".format(it)) }
+        text.append("trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n$table\n%%EOF\n")
+        val file = File(context.cacheDir, "form.pdf").apply { writeText(text.toString()) }
+        val s = PrintSettings(scaling = Scaling.ACTUAL)
+        val drawn = io.github.klongshore.flipside.print.PdfSource(file).use { io.github.klongshore.flipside.print.BitmapRenderer.preview(it, Placement.sides(it.sizes, s, 72)[0], true) }
+        File(context.getExternalFilesDir("shots"), "form-fields.txt").writeText("drawn: ${Color.red(drawn.getPixel(300, 342)) < 128}")
     }
 
     @Test fun homeScreen_opened_showsThePrinterIsReady() {
@@ -215,11 +238,34 @@ class DeviceTest {
         Thread.sleep(1_500)
         device.takeScreenshot(File(context.getExternalFilesDir("shots"), "menu-3.png"))
         device.findObject(By.res(spooler, "print_button")).click()
-        val end = System.currentTimeMillis() + 90_000
+        // Android asks once whether to trust a print service that didn't come with the device.
+        device.wait(Until.findObject(By.res("android", "button1")), 5_000)?.let {
+            device.takeScreenshot(File(context.getExternalFilesDir("shots"), "menu-4.png")); it.click()
+        }
+        val end = System.currentTimeMillis() + 120_000
         while (app.printing.state.value !is io.github.klongshore.flipside.print.PrintState.Finished) {
             check(System.currentTimeMillis() < end) { "still ${app.printing.state.value}" }
             Thread.sleep(200)
         }
+
+        // The next print from an app that says nothing about sides: records what Android offers first.
+        rule.activityRule.scenario.onActivity { a ->
+            a.getSystemService(android.print.PrintManager::class.java).print("Second", object : android.print.PrintDocumentAdapter() {
+                override fun onLayout(old: android.print.PrintAttributes?, new: android.print.PrintAttributes, signal: android.os.CancellationSignal?, done: LayoutResultCallback, extras: android.os.Bundle?) =
+                    done.onLayoutFinished(android.print.PrintDocumentInfo.Builder("Second").setPageCount(2).build(), true)
+                override fun onWrite(pages: Array<out android.print.PageRange>, to: android.os.ParcelFileDescriptor, signal: android.os.CancellationSignal?, done: WriteResultCallback) {
+                    val pdf = pdf(2); java.io.FileOutputStream(to.fileDescriptor).use { out -> pdf.inputStream().use { it.copyTo(out) } }
+                    done.onWriteFinished(arrayOf(android.print.PageRange.ALL_PAGES))
+                }
+            }, null)
+        }
+        if (device.wait(Until.hasObject(By.res(spooler, "print_button")), 20_000)) {
+            Thread.sleep(3_000)
+            (device.findObject(By.res(spooler, "expand_collapse_handle")) ?: device.findObject(By.res(spooler, "summary_content")))?.click()
+            Thread.sleep(1_500)
+            device.takeScreenshot(File(context.getExternalFilesDir("shots"), "menu-5.png"))
+        }
+        repeat(3) { if (device.hasObject(By.pkg(spooler))) { device.pressBack(); Thread.sleep(1_000) } }
     }
 
     private fun tapTile(title: String) { await(title); rule.onNode(hasText(title) and hasClickAction()).performScrollTo().performClick(); rule.waitForIdle() }

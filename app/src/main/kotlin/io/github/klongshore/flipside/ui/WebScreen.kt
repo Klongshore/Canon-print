@@ -14,6 +14,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -64,7 +65,7 @@ fun WebScreen(model: MainModel, back: () -> Unit) {
         OutlinedTextField(address, { address = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("Web address") },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go, autoCorrectEnabled = false), keyboardActions = KeyboardActions { open() })
         if (loading) LinearProgressIndicator(Modifier.fillMaxWidth())
-        AndroidView({ web }, Modifier.weight(1f).fillMaxWidth().padding(bottom = 8.dp))
+        AndroidView({ web }, Modifier.weight(1f).fillMaxWidth().padding(bottom = 8.dp).clipToBounds())
     }
 }
 
@@ -73,5 +74,6 @@ private fun printPage(context: Context, web: WebView) {
     val name = web.title?.ifBlank { null } ?: "Web page"
     context.getSystemService(PrintManager::class.java).print(name, web.createPrintDocumentAdapter(name), PrintAttributes.Builder()
         .setMediaSize(FlipsidePrintService.mediaSize(usual.paper))
-        .setColorMode(if (usual.color) PrintAttributes.COLOR_MODE_COLOR else PrintAttributes.COLOR_MODE_MONOCHROME).build())
+        .setColorMode(if (usual.color) PrintAttributes.COLOR_MODE_COLOR else PrintAttributes.COLOR_MODE_MONOCHROME)
+        .setDuplexMode(FlipsidePrintService.duplexMode(usual.duplex)).build())
 }

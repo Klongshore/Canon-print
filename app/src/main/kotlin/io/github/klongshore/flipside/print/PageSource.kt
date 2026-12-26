@@ -8,7 +8,10 @@ import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.pdf.PdfRenderer
+import android.graphics.pdf.RenderParams
+import android.os.Build
 import android.os.ParcelFileDescriptor
+import androidx.annotation.RequiresApi
 import io.github.klongshore.flipside.core.layout.Affine
 import io.github.klongshore.flipside.core.layout.Cell
 import io.github.klongshore.flipside.core.layout.SourceSize
@@ -125,8 +128,15 @@ class PdfSource(file: File) : PageSource {
         val clip = Rect().also { cell.clipRect(left, top).round(it) }
         if (!clip.intersect(0, 0, bitmap.width, bitmap.height)) return
         val transform = cell.transform.then(Affine.translate(-left.toDouble(), -top.toDouble()))
-        page(cell.source).render(bitmap, clip, transform.toMatrix(), PdfRenderer.Page.RENDER_MODE_FOR_PRINT)
+        val page = page(cell.source)
+        if (Build.VERSION.SDK_INT >= 35) page.render(bitmap, clip, transform.toMatrix(), withNotes())
+        else page.render(bitmap, clip, transform.toMatrix(), PdfRenderer.Page.RENDER_MODE_FOR_PRINT)
     }
+
+    /** Newer Android can also draw notes and highlights that were added to the document. */
+    @RequiresApi(35)
+    private fun withNotes() = RenderParams.Builder(RenderParams.RENDER_MODE_FOR_PRINT)
+        .setRenderFlags(RenderParams.FLAG_RENDER_TEXT_ANNOTATIONS or RenderParams.FLAG_RENDER_HIGHLIGHT_ANNOTATIONS).build()
 
     private fun page(index: Int): PdfRenderer.Page {
         open?.let { (i, page) -> if (i == index) return page; page.close(); open = null }
