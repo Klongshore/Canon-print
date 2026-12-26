@@ -23,13 +23,15 @@ fun TestScreen(back: () -> Unit, go: (String) -> Unit) {
     val settings by app.prefs.settings.collectAsStateWithLifecycle()
     val printing by app.printing.state.collectAsStateWithLifecycle()
     var printed by rememberSaveable { mutableStateOf(false) }
+    // One answer to a sheet; the next needs a new sheet, or a second tap would undo the first.
+    var answered by rememberSaveable { mutableStateOf(false) }
     var result by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) { app.status.refresh() }
 
     fun print(flip: Boolean) {
         val s = PrintSettings(duplex = Duplex.LONG_EDGE, scaling = Scaling.ACTUAL, guidedFlip = flip, paper = if (settings.print.paper == PaperSize.A4) PaperSize.A4 else PaperSize.LETTER)
         app.printing.start(PrintRequest("Double-sided test", s) { PdfSource(TestPages.twoSided(Imports.newFile(context, ".pdf"))) })
-        printed = true; result = null
+        printed = true; answered = false; result = null
         go(Route.PROGRESS)
     }
 
@@ -52,16 +54,19 @@ fun TestScreen(back: () -> Unit, go: (String) -> Unit) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton({
                 app.prefs.update { it.copy(twoSidedTested = true, print = it.print.copy(duplex = Duplex.LONG_EDGE, guidedFlip = false)) }
+                answered = true
                 result = "Double-sided works. It's now the usual choice for documents and photos on plain paper."
-            }, Modifier.fillMaxWidth()) { Text("The 2 is on the back and upright") }
+            }, Modifier.fillMaxWidth(), enabled = !answered) { Text("The 2 is on the back and upright") }
             OutlinedButton({
                 app.prefs.update { it.copy(backTurn = if (now) BackTurn.NEVER else BackTurn.ALWAYS) }
+                answered = true
                 result = "The app now ${if (now) "leaves the backs as they are" else "turns the backs"}. Print the sheet again to be sure."
-            }, Modifier.fillMaxWidth()) { Text("The 2 is on the back but upside down") }
+            }, Modifier.fillMaxWidth(), enabled = !answered) { Text("The 2 is on the back but upside down") }
             OutlinedButton({
                 app.prefs.update { it.copy(print = it.print.copy(duplex = Duplex.LONG_EDGE, guidedFlip = true)) }
+                answered = true
                 result = "The printer ignored the request, so the app now uses guided flip: it prints the fronts, asks you to load the stack again, and prints the backs. Try it with the button below."
-            }, Modifier.fillMaxWidth()) { Text("The 2 is on a second sheet") }
+            }, Modifier.fillMaxWidth(), enabled = !answered) { Text("The 2 is on a second sheet") }
         }
         result?.let { Panel(attention = true) { Text(it) } }
         if (settings.print.guidedFlip) {

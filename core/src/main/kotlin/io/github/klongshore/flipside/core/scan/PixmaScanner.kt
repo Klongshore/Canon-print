@@ -36,8 +36,7 @@ class PixmaScanner(
         connect()
         var started = false
         try {
-            startJob()
-            started = true
+            startJob { started = true }
             // With an empty feeder there is nothing to scan, so look before anything moves.
             if (settings.source.isFeeder) waitForPaper(settings)
             begin()
@@ -67,7 +66,8 @@ class PixmaScanner(
 
     // ---- jobs ----
 
-    private fun startJob() {
+    /** [accepted] is told as soon as there is a job that has to be closed again. */
+    private fun startJob(accepted: () -> Unit) {
         var answer = xml(START_JOB)
         if (!isOk(answer) && "PCScanning" in answer) {
             // An earlier scan was never closed. Close it now and try once more.
@@ -80,6 +80,7 @@ class PixmaScanner(
             "DeviceCheckError" in answer -> IOException("The printer reports a fault. Check its screen.")
             else -> ScannerBusy("The scanner didn't accept the scan. Check its screen.")
         }
+        accepted()
         xml(MODE_SHIFT)
     }
 

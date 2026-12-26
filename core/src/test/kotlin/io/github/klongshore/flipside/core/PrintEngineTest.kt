@@ -51,7 +51,7 @@ class PrintEngineTest {
 
     private fun print(port: Int, pages: Int, s: PrintSettings, options: SendOptions = SendOptions(), first: Int = 0, progress: (PrintProgress) -> Unit = {}) {
         val sides = Placement.sides(List(pages) { letter }, s, 600)
-        PrintEngine(IppClient(PrinterAddress("127.0.0.1", port)), options) { Thread.sleep(minOf(it, 100)) }
+        PrintEngine(IppClient(PrinterAddress("127.0.0.1", port)), options, sleep = { Thread.sleep(minOf(it, 100)) })
             .print("Test", sides, SheetPlanner.plan(sides.size, s.duplex != Duplex.OFF, s.copies), s, renderer, first, progress)
     }
 
@@ -144,7 +144,7 @@ class PrintEngineTest {
         IppAttribute("urf-supported", Tag.KEYWORD, "RS600", "DM3", "PQ4-5"), IppAttribute("printer-state", Tag.ENUM, 3),
     ).associateBy { it.name })
 
-    private fun engineFor(client: IppClient) = PrintEngine(client, SendOptions(pagesPerJob = 2)) {}
+    private fun engineFor(client: IppClient) = PrintEngine(client, SendOptions(pagesPerJob = 2), sleep = {})
 
     @Test fun connectionLostInSecondJob_printed_saysWhereToGoOn() {
         val client = mock<IppClient> {
@@ -158,6 +158,15 @@ class PrintEngineTest {
         }
         assertEquals(1, e.nextSheet)
         verify(client, times(2)).print(any(), any())
+    }
+
+    @Test fun answerLostAfterWholeJob_printed_isNotSentAgain() {
+        val client = mock<IppClient> {
+            on { printerInfo() } doReturn info
+            on { print(any(), any()) } doAnswer { throw io.github.klongshore.flipside.core.net.AnswerLost(IOException("timeout")) }
+        }
+        engineFor(client).print("x", Placement.sides(listOf(letter), PrintSettings(), 100), SheetPlanner.plan(1, false), PrintSettings(), renderer)
+        verify(client, times(1)).print(any(), any())
     }
 
     @Test fun printerWithoutJobReports_printed_endsOnceItIsIdle() {

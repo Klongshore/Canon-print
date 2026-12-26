@@ -12,6 +12,9 @@ import java.io.OutputStream
 import java.net.InetSocketAddress
 import java.net.Socket
 
+/** Everything was sent, but the answer never came. The other side may well be working on it. */
+class AnswerLost(cause: IOException) : IOException("No answer after everything was sent", cause)
+
 class HttpStatusException(val status: Int, reason: String) : IOException("HTTP $status $reason")
 
 /**
@@ -19,7 +22,7 @@ class HttpStatusException(val status: Int, reason: String) : IOException("HTTP $
  *
  * The platform clients may quietly send a POST again after a dropped connection, which for a print
  * job means printing it twice. This one never does. It also reads an answer that arrives while the
- * job is still being sent, which is how a printer turns a job down early.
+ * job is still being sent: a printer can turn a job down early, or accept it and go on reading.
  */
 class HttpPost(
     private val host: String,
@@ -31,12 +34,12 @@ class HttpPost(
     @Volatile private var closed = false
 
     /** Sends [head] and then whatever [document] writes, and returns the body of the answer. */
-    fun send(path: String, contentType: String, head: ByteArray, document: ((OutputStream) -> Unit)? = null): InputStream =
-        exchange("POST", path, contentType, head, document)
-
-    fun get(path: String): InputStream = exchange("GET", path, null, null, null)
-
-    private fun exchange(method: String, path: String, contentType: String?, head: ByteArray?, document: ((OutputStream) -> Unit)?): InputStream {
+    fun send(
+        path: String, contentType: String, head: ByteArray,
+        /** Looks at an answer that came early and says whether to go on sending. */
+        goOnAfter: (ByteArray) -> Boolean = { false },
+        document: ((OutputStream) -> Unit)? = null,
+    ): InputStream {
         val s = Socket()
         socket = s
         if (closed) throw IOException("Cancelled")
@@ -46,22 +49,30 @@ class HttpPost(
             s.tcpNoDelay = true
             val out = BufferedOutputStream(s.getOutputStream(), 64 * 1024)
             val input = BufferedInputStream(s.getInputStream())
-            val request = StringBuilder("$method $path HTTP/1.1\r\nHost: ${hostHeader()}\r\nUser-Agent: FlipsidePrint\r\nConnection: close\r\n")
-            if (contentType != null) request.append("Content-Type: $contentType\r\n")
+            val request = StringBuilder("POST $path HTTP/1.1\r\nHost: ${hostHeader()}\r\nUser-Agent: FlipsidePrint\r\nConnection: close\r\nContent-Type: $contentType\r\n")
             if (document != null) request.append("Transfer-Encoding: chunked\r\n")
-            else if (head != null) request.append("Content-Length: ${head.size}\r\n")
+            else request.append("Content-Length: ${head.size}\r\n")
             out.write(request.append("\r\n").toString().toByteArray(Charsets.ISO_8859_1))
             if (document == null) {
-                if (head != null) out.write(head)
+                out.write(head)
                 out.flush()
             } else {
-                val chunks = ChunkedOutput(out) { input.available() > 0 }
+                var early: ByteArray? = null
+                val chunks = ChunkedOutput(out) {
+                    if (early == null && input.available() > 0 && !skipInterim(input)) {
+                        val answer = readAnswer(input).readBytes()
+                        early = answer
+                        if (!goOnAfter(answer)) throw EarlyAnswer()
+                    }
+                }
                 try {
-                    if (head != null) chunks.write(head)
+                    chunks.write(head)
                     document(chunks)
                     chunks.finish()
                 } catch (_: EarlyAnswer) {
-                    // Stop sending and read what the printer has to say.
+                    // The rest of the document isn't wanted.
+                } catch (e: HttpStatusException) {
+                    throw e
                 } catch (e: IOException) {
                     // The printer may have answered and hung up in the middle of the job.
                     if (closed) throw e
@@ -69,13 +80,24 @@ class HttpPost(
                     return try { readAnswer(input) } catch (h: HttpStatusException) { throw h } catch (_: IOException) { throw e }
                 }
                 // The printer answers a job once it has taken all of it, which can be after the last page.
-                s.soTimeout = maxOf(readTimeoutMs, 180_000)
+                early?.let { return ByteArrayInputStream(it) }
+                s.soTimeout = maxOf(readTimeoutMs, 120_000)
+                return try { readAnswer(input) } catch (e: HttpStatusException) { throw e } catch (e: IOException) { if (closed) throw e else throw AnswerLost(e) }
             }
             return readAnswer(input)
         }
     }
 
     private fun hostHeader() = (if (':' in host) "[$host]" else host) + ":$port"
+
+    /** Takes a "100 Continue" out of the way. Returns false when a real answer is waiting instead. */
+    private fun skipInterim(input: BufferedInputStream): Boolean {
+        input.mark(4_096)
+        val interim = readLine(input)?.split(' ')?.getOrNull(1)?.startsWith("1") == true
+        if (!interim) { input.reset(); return false }
+        while (!readLine(input).isNullOrEmpty()) Unit
+        return true
+    }
 
     private fun readAnswer(input: InputStream): InputStream {
         while (true) {
@@ -143,7 +165,7 @@ class HttpPost(
 
     private class EarlyAnswer : IOException()
 
-    private class ChunkedOutput(private val out: OutputStream, private val answerWaiting: () -> Boolean) : OutputStream() {
+    private class ChunkedOutput(private val out: OutputStream, private val lookForAnswer: () -> Unit) : OutputStream() {
         private val buffer = ByteArray(32 * 1024)
         private var used = 0
 
@@ -167,7 +189,7 @@ class HttpPost(
 
         private fun sendChunk() {
             if (used == 0) return
-            if (answerWaiting()) throw EarlyAnswer()
+            lookForAnswer()
             out.write("${Integer.toHexString(used)}\r\n".toByteArray())
             out.write(buffer, 0, used)
             out.write("\r\n".toByteArray())

@@ -68,8 +68,7 @@ class PrintRunner(private val context: Context, private val prefs: Prefs, privat
                 if (cancelled.remove(request)) return@withLock
                 running = request
                 WorkService.start(context)
-                val locks = Locks(context)
-                try { run(request) } finally { locks.release(); running = null; engine = null; answer = null; cancelled.remove(request) }
+                try { run(request) } finally { running = null; engine = null; answer = null; cancelled.remove(request) }
             }
         }
     }
@@ -147,14 +146,17 @@ class PrintRunner(private val context: Context, private val prefs: Prefs, privat
         while (true) {
             if (request in cancelled) throw PrintCancelled()
             val printer = prefs.now.printer
+            val locks = Locks(context)
+            var at = next
             try {
                 if (printer == null) throw PrintStopped(next, "Choose your printer first.")
                 val options = prefs.now.send.let { if (request.turnBacks != null) it.copy(turnBacks = request.turnBacks) else it }
-                val e = PrintEngine(IppClient(printer.address), options)
+                val e = PrintEngine(IppClient(printer.address), options, DPI)
                 engine = e
                 val renderer = BitmapRenderer(source, halfDetail = source.isPictures && settings.quality != Quality.HIGH)
                 withContext(Dispatchers.IO) {
                     e.print(request.title, sides, sheets, settings, renderer, next) { p ->
+                        at = p.sheetsSent
                         scope.launch { if (engine === e) show(request, PrintState.Working(request.title, pass, p)) }
                     }
                 }
@@ -162,12 +164,18 @@ class PrintRunner(private val context: Context, private val prefs: Prefs, privat
                 return
             } catch (stop: PrintStopped) {
                 engine = null
+                locks.release()
                 next = stop.nextSheet
                 show(request, PrintState.Stopped(request.title, stop.message.orEmpty(), next, sheets.size, pass))
                 if (!ask()) throw PrintCancelled()
-            } catch (e: OutOfMemoryError) {
+            } catch (_: OutOfMemoryError) {
                 engine = null
-                throw IllegalStateException("This page is too large for this device's memory. Try Standard quality.")
+                locks.release()
+                next = at
+                show(request, PrintState.Stopped(request.title, "This page is too large for this device's memory. Close other apps and go on, or print it at Standard quality.", next, sheets.size, pass))
+                if (!ask()) throw PrintCancelled()
+            } finally {
+                locks.release()
             }
         }
     }

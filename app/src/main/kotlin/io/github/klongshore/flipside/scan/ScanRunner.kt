@@ -37,14 +37,18 @@ sealed interface ScanState {
     data class Scanning(val page: Int, val part: Float, val stopping: Boolean = false) : ScanState
     data class Failed(val message: String) : ScanState
     /** [added] pages came in with the last scan. */
-    data class Finished(val added: Int) : ScanState
+    data class Finished(val added: Int, val stopped: Boolean = false) : ScanState
 }
 
 /** Runs scans and keeps the pages that come out of them. */
-class ScanRunner(private val context: Context, private val prefs: Prefs, private val scope: CoroutineScope, private val folder: File) {
+class ScanRunner(
+    private val context: Context, private val prefs: Prefs, private val scope: CoroutineScope, private val folder: File,
+    /** Whether pages from before the app was closed come back. */
+    keep: Boolean = true,
+) {
     private val current = MutableStateFlow<ScanState>(ScanState.Idle)
     val state = current.asStateFlow()
-    private val list = MutableStateFlow(existing())
+    private val list = MutableStateFlow(if (keep) existing() else emptyList())
     val pages = list.asStateFlow()
     private var scanner: PixmaScanner? = null
 
@@ -57,7 +61,8 @@ class ScanRunner(private val context: Context, private val prefs: Prefs, private
 
     fun scan(settings: ScanSettings, tone: Tone, quality: Int) {
         if (scanner != null) return
-        val printer = prefs.now.printer ?: run { current.value = ScanState.Failed("Choose your printer first."); return }
+        if (!free.compareAndSet(true, false)) { current.value = ScanState.Failed("The scanner is busy with another scan. Wait for it to finish."); return }
+        val printer = prefs.now.printer ?: run { free.set(true); current.value = ScanState.Failed("Choose your printer first."); return }
         val s = settings.checked()
         val before = list.value.size
         current.value = ScanState.Scanning(0, 0f)
@@ -77,7 +82,7 @@ class ScanRunner(private val context: Context, private val prefs: Prefs, private
                 val got = list.value.size - before
                 val kept = if (got > 0) " The $got finished ${if (got == 1) "page is" else "pages are"} kept." else ""
                 when (e) {
-                    is ScanCancelled -> if (e.message == ScanCancelled().message) (if (got > 0) ScanState.Finished(got) else ScanState.Idle) else ScanState.Failed(e.message + kept)
+                    is ScanCancelled -> if (e.message == ScanCancelled().message) (if (got > 0) ScanState.Finished(got, stopped = true) else ScanState.Idle) else ScanState.Failed(e.message + kept)
                     is FeederEmpty -> ScanState.Failed("There's no paper in the feeder. Load it face up and try again.")
                     is ScannerBusy -> ScanState.Failed(e.message + kept)
                     is java.net.ConnectException -> ScanState.Failed("The scanner refused the connection. An earlier scan may still be open. Turn the printer off and on, then try again.$kept")
@@ -88,6 +93,7 @@ class ScanRunner(private val context: Context, private val prefs: Prefs, private
             } finally {
                 store.abandon()
                 scanner = null
+                free.set(true)
                 runCatching { if (lock?.isHeld == true) lock.release() }
             }
         }
@@ -118,6 +124,9 @@ class ScanRunner(private val context: Context, private val prefs: Prefs, private
     }, title)
 
     private companion object {
+        /** There is one scanner, however many screens want it. */
+        val free = java.util.concurrent.atomic.AtomicBoolean(true)
+
         /** Reads the number of colours out of the JPEG's own header. */
         fun isGray(file: File): Boolean = frame(file)?.let { it[7].toInt() == 1 } ?: false
 

@@ -19,7 +19,7 @@ class FlipsideApp : Application() {
     val printing by lazy { PrintRunner(this, prefs, scope) }
     val scanning by lazy { ScanRunner(this, prefs, scope, File(filesDir, "pages")) }
     /** Copies have their own pages, so that making one never touches a scan that isn't saved yet. */
-    val copying by lazy { ScanRunner(this, prefs, scope, File(cacheDir, "copy")) }
+    val copying by lazy { ScanRunner(this, prefs, scope, File(cacheDir, "copy"), keep = false) }
 }
 
 val Context.flipside: FlipsideApp get() = applicationContext as FlipsideApp

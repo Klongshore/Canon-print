@@ -51,7 +51,8 @@ open class IppClient(val address: PrinterAddress, private val user: String = "Fl
         val http = HttpPost(address.host, address.port)
         if (document != null) transfer = http
         val answer = try {
-            IppMessage.decode(http.send(address.path, "application/ipp", request.encode(), document))
+            IppMessage.decode(http.send(address.path, "application/ipp", request.encode(),
+                goOnAfter = { early -> IppMessage.decode(early.inputStream()).isSuccess }, document = document))
         } finally {
             if (document != null) transfer = null
         }

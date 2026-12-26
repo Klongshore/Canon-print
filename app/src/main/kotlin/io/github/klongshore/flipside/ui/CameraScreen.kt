@@ -61,8 +61,10 @@ fun CameraScreen(back: () -> Unit, done: () -> Unit) {
 
     val take = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> path?.let { if (ok) load(File(it)) } }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-        if (uri != null) scope.launch { runCatching { withContext(Dispatchers.IO) { Imports.copy(context, uri) } }.onSuccess { load(it) }.onFailure { problem = "The photo couldn't be opened." } }
+        if (uri != null) scope.launch { runCatching { withContext(Dispatchers.IO) { Imports.copy(context, uri) } }.onSuccess { path = it.path; load(it) }.onFailure { problem = "The photo couldn't be opened." } }
     }
+    // Turning the device throws the photo out of memory, but the file is still there.
+    LaunchedEffect(Unit) { path?.let { File(it) }?.takeIf { photo == null && it.length() > 0 }?.let { load(it) } }
     fun shoot() {
         val file = File(context.cacheDir, "camera").apply { mkdirs() }.let { File(it, "${System.currentTimeMillis()}.jpg") }
         path = file.path
@@ -72,13 +74,13 @@ fun CameraScreen(back: () -> Unit, done: () -> Unit) {
     val p = photo
     Page("Camera page", back, scroll = p == null, bottom = {
         if (p != null) BottomAction {
-            OutlinedButton({ photo = null; shoot() }, enabled = !working) { Text("Retake") }
+            OutlinedButton({ photo = null; path = null; shoot() }, enabled = !working) { Text("Retake") }
             Button({
                 scope.launch {
                     working = true
                     val page = withContext(Dispatchers.Default) { runCatching { straighten(p, corners, whiten, runner.newPageFile()) }.getOrNull() }
                     working = false
-                    if (page == null) problem = "The page couldn't be saved. Check the free space." else { runner.add(page); photo = null; done() }
+                    if (page == null) problem = "The page couldn't be saved. Check the free space." else { runner.add(page); photo = null; path = null; done() }
                 }
             }, enabled = !working) { Text(if (working) "Straightening" else "Use this page") }
         }

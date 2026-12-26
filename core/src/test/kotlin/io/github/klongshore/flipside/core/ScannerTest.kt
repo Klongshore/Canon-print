@@ -89,7 +89,7 @@ class ScannerTest {
 
     @Test fun answersInSmallPieces_scanned_everyPixelIsRight() = withScanner("--chunk", "1400", "--split-tcp", "7") { offset ->
         val sink = RawSink()
-        PixmaScanner("127.0.0.1", offset).scan(ScanSettings(dpi = 75), sink)
+        PixmaScanner("127.0.0.1", offset).scan(ScanSettings(size = ScanSize.PHOTO_4X6, dpi = 75), sink)
         check(sink.pages.single(), 75, 1, false)
     }
 

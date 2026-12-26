@@ -13,6 +13,7 @@ import io.github.klongshore.flipside.core.layout.Sheet
 import io.github.klongshore.flipside.core.layout.SheetPlanner
 import io.github.klongshore.flipside.core.layout.SidePlan
 import io.github.klongshore.flipside.core.raster.UrfWriter
+import io.github.klongshore.flipside.core.net.AnswerLost
 import java.io.Closeable
 import java.io.IOException
 import java.io.OutputStream
@@ -58,6 +59,8 @@ class PrintStopped(val nextSheet: Int, message: String, cause: Throwable? = null
 class PrintEngine(
     private val client: IppClient,
     private val options: SendOptions = SendOptions(),
+    /** The resolution the sides were laid out for. */
+    private val dpi: Int = 600,
     private val sleep: (Long) -> Unit = Thread::sleep,
 ) {
     @Volatile private var cancelled = false
@@ -86,8 +89,12 @@ class PrintEngine(
         for (batch in SheetPlanner.batches(sheets.drop(firstSheet), duplex, options.pagesPerJob)) {
             progress(PrintProgress(done, sheets.size))
             try {
-                sendBatch(name, sides, batch, settings, info, renderer, turn) { part ->
-                    progress(PrintProgress(done, sheets.size, part))
+                val watch = Watch { problems -> progress(PrintProgress(done, sheets.size, problems = problems)) }
+                watch.use {
+                    sendBatch(name, sides, batch, settings, info, renderer, turn) { part ->
+                        watch.moved()
+                        progress(PrintProgress(done, sheets.size, part))
+                    }
                 }.let { id -> waitFor(id) { problems -> progress(PrintProgress(done, sheets.size, 1f, true, problems)) } }
             } catch (e: PrintCancelled) {
                 throw e
@@ -126,6 +133,9 @@ class PrintEngine(
             try {
                 val job = client.print(ticket) { out -> writeDocument(out, sides, batch, settings, info, renderer, turn, sent) }
                 return job.id
+            } catch (_: AnswerLost) {
+                // The printer has the whole job, so sending it again would print it twice. Watch the printer instead.
+                return 0
             } catch (e: IppException) {
                 // A refused job was never created, so sending it again can't print it twice.
                 when {
@@ -154,7 +164,7 @@ class PrintEngine(
         val writer = UrfWriter(out, pages.size)
         pages.forEachIndexed { index, plan ->
             val page = writer.startPage(
-                plan.width, plan.height, info.dpi, settings.color, settings.duplex, quality,
+                plan.width, plan.height, dpi, settings.color, settings.duplex, quality,
                 settings.type.urfCode, if (options.chooseCassette) info.inputSlot(settings.cassette == Cassette.UPPER) else 0,
             )
             val strip = ByteArray(plan.width * (if (settings.color) 3 else 1) * STRIP_ROWS)
@@ -200,7 +210,7 @@ class PrintEngine(
                 problems((info.reasons + job?.reasons.orEmpty().filter { "stopped" in it }).distinct())
                 // Some printers never report on jobs. Three quiet looks in a row mean this one is done.
                 idle = if (info.state == PrinterState.IDLE && info.reasons.none { it.endsWith("-error") }) idle + 1 else 0
-                if ((job == null || job.state == JobState.UNKNOWN) && idle >= 3) return
+                if (idle >= (if (job == null || job.state == JobState.UNKNOWN) 3 else 15)) return
             } catch (e: PrintStopped) {
                 throw e
             } catch (e: IOException) {
@@ -209,6 +219,33 @@ class PrintEngine(
             }
             pause(2_000)
         }
+    }
+
+    /**
+     * Looks at the printer whenever a job stops moving, since a printer without paper simply stops
+     * reading. Breaks the job off when the printer has been gone for a few minutes.
+     */
+    private inner class Watch(private val problems: (List<String>) -> Unit) : Closeable {
+        @Volatile private var last = System.nanoTime()
+        @Volatile private var over = false
+        private val thread = Thread {
+            var gone = 0
+            while (!over) {
+                try { Thread.sleep(2_000) } catch (_: InterruptedException) { return@Thread }
+                if ((System.nanoTime() - last) / 1_000_000_000 < 10) { gone = 0; continue }
+                try {
+                    val reasons = client.printerInfo().reasons
+                    gone = 0
+                    if (!over) problems(reasons)
+                } catch (_: IOException) {
+                    // One missed answer means little; an old printer can be too busy to give one.
+                    if (++gone >= GONE_TRIES && !over) client.stopSending()
+                }
+            }
+        }.apply { isDaemon = true; start() }
+
+        fun moved() { last = System.nanoTime() }
+        override fun close() { over = true; thread.interrupt() }
     }
 
     private fun pause(ms: Long) {
@@ -222,5 +259,6 @@ class PrintEngine(
         const val STRIP_ROWS = 256
         const val BUSY_TRIES = 60
         const val SILENT_TRIES = 90
+        const val GONE_TRIES = 40
     }
 }

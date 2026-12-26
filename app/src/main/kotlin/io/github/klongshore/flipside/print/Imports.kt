@@ -16,8 +16,10 @@ object Imports {
     /** Throws an IOException when the file can't be read. */
     fun copy(context: Context, uri: Uri, ending: String = ""): File {
         val file = newFile(context, ending)
-        val input = try { context.contentResolver.openInputStream(uri) } catch (e: SecurityException) { throw java.io.IOException(e) }
-        (input ?: throw java.io.IOException("No data")).use { from -> file.outputStream().use { from.copyTo(it) } }
+        // Other apps' providers fail in all sorts of ways, and none of them should close this app.
+        try {
+            (context.contentResolver.openInputStream(uri) ?: throw java.io.IOException("No data")).use { from -> file.outputStream().use { from.copyTo(it) } }
+        } catch (e: RuntimeException) { throw java.io.IOException(e) }
         return file
     }
 

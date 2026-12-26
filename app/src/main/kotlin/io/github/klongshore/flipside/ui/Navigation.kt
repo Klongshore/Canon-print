@@ -39,7 +39,7 @@ fun FlipsideUi(model: MainModel, allowNotifications: () -> Unit) {
             composable(Route.SCAN) { ScanScreen(::back, ::go) }
             composable(Route.PAGES) { PagesScreen(model, ::back, ::go) }
             composable(Route.CAMERA) { CameraScreen(::back) { nav.popBackStack(); go(Route.PAGES) } }
-            composable(Route.COPY) { CopyScreen(::back, ::go) }
+            composable(Route.COPY) { CopyScreen(model, ::back, ::go) }
             composable(Route.STATUS) { StatusScreen(::back, ::go) }
             composable(Route.TEST) { TestScreen(::back, ::go) }
             composable(Route.HELP) { HelpScreen(::back) }

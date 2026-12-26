@@ -86,6 +86,8 @@ class FlipsidePrintService : PrintService() {
             val request = PrintRequest(name, wanted, onState = { follow(printJob, it) }) {
                 PdfSource(file).let { pdf -> fitted(pdf, wanted) }
             }
+            // It may have been cancelled while the document was on its way.
+            if (printJob.isCancelled) return@launch
             requests[printJob.id] = request
             app.printing.start(request)
         }

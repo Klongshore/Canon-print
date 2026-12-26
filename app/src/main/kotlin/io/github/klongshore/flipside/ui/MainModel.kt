@@ -4,9 +4,14 @@ import android.app.Application
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.klongshore.flipside.core.layout.*
+import io.github.klongshore.flipside.core.scan.ScanSize
+import io.github.klongshore.flipside.core.scan.ScanSource
 import io.github.klongshore.flipside.flipside
 import io.github.klongshore.flipside.print.*
 import io.github.klongshore.flipside.scan.ScanPage
@@ -18,6 +23,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
+
+/** The choices on the copy screen. [size] is a percentage, or one of the two constants. */
+data class CopyChoices(
+    val print: PrintSettings, val notes: List<String> = emptyList(),
+    val source: ScanSource = ScanSource.GLASS, val original: ScanSize = ScanSize.LETTER,
+    val density: Int = 0, val size: Int = FIT, val percent: Int = 100,
+) {
+    companion object { const val FIT = 0; const val CUSTOM = -1 }
+}
 
 /** What's about to be printed: some pictures, or one PDF. */
 data class Draft(
@@ -49,6 +63,9 @@ class MainModel(app: Application) : AndroidViewModel(app) {
     private val routeState = MutableStateFlow<String?>(null)
     val route = routeState.asStateFlow()
     var webAddress: String = ""
+
+    /** Kept here so that turning the device in the middle of a copy changes nothing. */
+    var copy by mutableStateOf(CopyChoices(flipside.prefs.now.print.copy(duplex = Duplex.OFF)))
 
     fun say(text: String?) { messageState.value = text }
     fun routeTaken() { routeState.value = null }
@@ -123,7 +140,19 @@ class MainModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Prints scanned or photographed pages through the usual print screen. */
-    fun openPages(pages: List<ScanPage>) = openPictures("Scanned pages", pages.map { it.picture })
+    fun openPages(pages: List<ScanPage>) {
+        viewModelScope.launch {
+            importingState.value = true
+            try {
+                // The print gets its own copies, so deleting the scans can't break it.
+                openPictures("Scanned pages", withContext(Dispatchers.IO) { pages.map { p -> p.picture.copy(file = p.page.jpeg.copyTo(Imports.newFile(getApplication(), ".jpg"))) } })
+            } catch (_: IOException) {
+                say("The pages couldn't be opened. Check the free space.")
+            } finally {
+                importingState.value = false
+            }
+        }
+    }
 
     fun settings(change: (PrintSettings) -> PrintSettings) = draftState.update { d ->
         d?.let { val (s, notes) = change(it.settings).checked(); it.copy(settings = s, notes = notes) }

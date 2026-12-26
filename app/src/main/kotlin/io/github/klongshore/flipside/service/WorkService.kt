@@ -31,10 +31,12 @@ import kotlinx.coroutines.launch
 class WorkService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var watching = false
+    private var lastStart = 0
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        lastStart = startId
         try {
             ServiceCompat.startForeground(this, WORKING, notification(this, WORK_CHANNEL, "Getting ready", null), ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)
         } catch (_: RuntimeException) {
@@ -55,7 +57,7 @@ class WorkService : Service() {
                     print is PrintState.Working -> manager.notify(WORKING, printing(this@WorkService, print))
                     scanning != null -> manager.notify(WORKING, notification(this@WorkService, WORK_CHANNEL, "Scanning page ${scanning.page + 1}", null, scanning.part))
                     print is PrintState.TurnStack || print is PrintState.Stopped -> manager.notify(WORKING, notification(this@WorkService, WORK_CHANNEL, "Waiting for you", null))
-                    else -> { delay(1_000); ServiceCompat.stopForeground(this@WorkService, ServiceCompat.STOP_FOREGROUND_REMOVE); stopSelf() }
+                    else -> { delay(1_000); ServiceCompat.stopForeground(this@WorkService, ServiceCompat.STOP_FOREGROUND_REMOVE); stopSelf(lastStart) }
                 }
                 delay(400) // Android drops notifications that change too often.
             }
