@@ -19,6 +19,8 @@ import io.github.klongshore.flipside.core.layout.*
 import io.github.klongshore.flipside.data.AppSettings
 import io.github.klongshore.flipside.data.SavedPrinter
 import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Rule
@@ -110,6 +112,22 @@ class DeviceTest {
         val s = PrintSettings(scaling = Scaling.ACTUAL)
         val drawn = io.github.klongshore.flipside.print.PdfSource(file).use { io.github.klongshore.flipside.print.BitmapRenderer.preview(it, Placement.sides(it.sizes, s, 72)[0], true) }
         File(context.getExternalFilesDir("shots"), "form-fields.txt").writeText("drawn: ${Color.red(drawn.getPixel(300, 342)) < 128}")
+    }
+
+    @Test fun printMenuPage_drawnToTheEdge_isShrunkToFit() {
+        fun page(margin: Float): File {
+            val doc = PdfDocument(); val p = doc.startPage(PdfDocument.PageInfo.Builder(612, 792, 1).create())
+            p.canvas.drawRect(margin, margin, 612 - margin, 792 - margin, Paint().apply { color = Color.BLACK }); doc.finishPage(p)
+            return File(context.cacheDir, "edge$margin.pdf").also { f -> f.outputStream().use { doc.writeTo(it) }; doc.close() }
+        }
+        val s = PrintSettings(scaling = Scaling.ACTUAL)
+        fun left(margin: Float) = io.github.klongshore.flipside.print.PdfSource(page(margin)).use { pdf ->
+            val source = io.github.klongshore.flipside.service.FlipsidePrintService.fitted(pdf, s)
+            val drawn = io.github.klongshore.flipside.print.BitmapRenderer.preview(source, Placement.sides(source.sizes, s, 72)[0], true)
+            (0 until drawn.width).first { Color.red(drawn.getPixel(it, 396)) < 128 }
+        }
+        assertEquals("a page with room keeps its size", 36.0, left(36f).toDouble(), 1.5)
+        assertTrue("a page to the edge clears the margin", left(2f) in 17..30)
     }
 
     @Test fun homeScreen_opened_showsThePrinterIsReady() {
@@ -219,7 +237,7 @@ class DeviceTest {
     }
 
     /** Goes through Android's own print screen, the way Chrome or Gmail would. */
-    @Test fun webPage_printedFromAndroidsPrintMenu_arrivesTwoSided() {
+    @Test fun webPage_printedFromAndroidsPrintMenu_isDoneAndTheNextPrintIsTwoSided() {
         deliver(Intent(Intent.ACTION_SEND).setClass(context, MainActivity::class.java).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "http://10.0.2.2:6310/page"))
         rule.waitUntil(60_000) { rule.onAllNodes(hasText("Print") and hasClickAction() and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
         shot("web"); tap("Print")
@@ -248,7 +266,8 @@ class DeviceTest {
             Thread.sleep(200)
         }
 
-        // The next print from an app that says nothing about sides: records what Android offers first.
+        // The next print from an app that says nothing about sides: two-sided is chosen already.
+        rule.runOnUiThread { app.printing.dismiss() }
         rule.activityRule.scenario.onActivity { a ->
             a.getSystemService(android.print.PrintManager::class.java).print("Second", object : android.print.PrintDocumentAdapter() {
                 override fun onLayout(old: android.print.PrintAttributes?, new: android.print.PrintAttributes, signal: android.os.CancellationSignal?, done: LayoutResultCallback, extras: android.os.Bundle?) =
@@ -265,7 +284,13 @@ class DeviceTest {
             Thread.sleep(1_500)
             device.takeScreenshot(File(context.getExternalFilesDir("shots"), "menu-5.png"))
         }
-        repeat(3) { if (device.hasObject(By.pkg(spooler))) { device.pressBack(); Thread.sleep(1_000) } }
+        device.findObject(By.res(spooler, "print_button")).click()
+        val end2 = System.currentTimeMillis() + 120_000
+        while (app.printing.state.value !is io.github.klongshore.flipside.print.PrintState.Finished) {
+            check(System.currentTimeMillis() < end2) { "still ${app.printing.state.value}" }
+            Thread.sleep(200)
+        }
+        assertEquals("two pages on one sheet", 1, (app.printing.state.value as io.github.klongshore.flipside.print.PrintState.Finished).sheets)
     }
 
     private fun tapTile(title: String) { await(title); rule.onNode(hasText(title) and hasClickAction()).performScrollTo().performClick(); rule.waitForIdle() }

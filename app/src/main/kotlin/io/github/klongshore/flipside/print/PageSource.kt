@@ -2,6 +2,7 @@ package io.github.klongshore.flipside.print
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.ImageDecoder
 import android.graphics.Matrix
 import android.graphics.Paint
@@ -137,6 +138,20 @@ class PdfSource(file: File) : PageSource {
     @RequiresApi(35)
     private fun withNotes() = RenderParams.Builder(RenderParams.RENDER_MODE_FOR_PRINT)
         .setRenderFlags(RenderParams.FLAG_RENDER_TEXT_ANNOTATIONS or RenderParams.FLAG_RENDER_HIGHLIGHT_ANNOTATIONS).build()
+
+    /** Whether a page has anything drawn within [x] points of its left or right edge, or [y] of its top or bottom. */
+    fun reachesEdge(x: Double, y: Double): Boolean = sizes.indices.any { i ->
+        val w = sizes[i].width.toInt().coerceIn(1, 2000); val h = sizes[i].height.toInt().coerceIn(1, 2000)
+        val small = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
+        try {
+            page(i).render(small, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT)
+            val pixels = IntArray(w * h).also { small.getPixels(it, 0, w, 0, 0, w, h) }
+            val side = if (w <= h) x.toInt() else y.toInt(); val end = if (w <= h) y.toInt() else x.toInt()
+            pixels.indices.any { p ->
+                (p % w < side || p % w >= w - side || p / w < end || p / w >= h - end) && pixels[p].let { minOf(Color.red(it), Color.green(it), Color.blue(it)) < 235 }
+            }
+        } finally { small.recycle() }
+    }
 
     private fun page(index: Int): PdfRenderer.Page {
         open?.let { (i, page) -> if (i == index) return page; page.close(); open = null }

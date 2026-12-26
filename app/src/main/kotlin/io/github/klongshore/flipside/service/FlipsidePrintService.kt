@@ -121,6 +121,10 @@ class FlipsidePrintService : PrintService() {
         const val OPTION_PER_SIDE = "perSide"
         const val OPTION_FLIP = "flip"
 
+        // In points: 6.4 mm at the sides, 5 mm at the top and bottom.
+        private const val SIDE_MARGIN = 18.1
+        private const val END_MARGIN = 14.2
+
         /** Android measures paper in thousandths of an inch. */
         fun mediaSize(paper: PaperSize): MediaSize = when (paper) {
             PaperSize.LETTER -> MediaSize.NA_LETTER
@@ -148,8 +152,9 @@ class FlipsidePrintService : PrintService() {
             b.setColorModes(PrintAttributes.COLOR_MODE_COLOR or PrintAttributes.COLOR_MODE_MONOCHROME,
                 if (settings.print.color) PrintAttributes.COLOR_MODE_COLOR else PrintAttributes.COLOR_MODE_MONOCHROME)
             b.setDuplexModes(PrintAttributes.DUPLEX_MODE_NONE or PrintAttributes.DUPLEX_MODE_LONG_EDGE or PrintAttributes.DUPLEX_MODE_SHORT_EDGE, duplexMode(settings.print.duplex))
-            // The widest margins the printer needs: 6.4 mm at the sides, 5 mm at the top and bottom.
-            b.setMinMargins(PrintAttributes.Margins(252, 197, 248, 197))
+            // The printer does need margins, but some versions of Android's web view make them eight times
+            // too wide. So apps may use the whole sheet, and fitted() makes room for the margins.
+            b.setMinMargins(PrintAttributes.Margins.NO_MARGINS)
             return b.build()
         }
 
@@ -182,11 +187,12 @@ class FlipsidePrintService : PrintService() {
             ).checked().first
         }
 
-        /** Apps lay their pages out for the chosen paper. Any page that isn't that size gets fitted instead. */
-        private fun fitted(pdf: PageSource, s: PrintSettings): PageSource {
+        /** Pages keep their size unless they aren't this paper's size or reach into the margins the printer needs. */
+        fun fitted(pdf: PdfSource, s: PrintSettings): PageSource {
             val sheet = s.paper
             val exact = pdf.sizes.all { PaperSize.closestTo((it.width * 2540 / 72).toInt(), (it.height * 2540 / 72).toInt()) == sheet }
-            if (exact || s.scaling != Scaling.ACTUAL) return pdf
+            val room = exact && (s.borderless || !pdf.reachesEdge(SIDE_MARGIN, END_MARGIN))
+            if (room || s.scaling != Scaling.ACTUAL) return pdf
             // Without a real size, "actual size" means fit to the printable area.
             return object : PageSource by pdf { override val sizes = pdf.sizes.map { it.copy(unitsPerInch = 0.0) } }
         }

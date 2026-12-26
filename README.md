@@ -36,8 +36,14 @@ everything the printer says about itself.
 
 ## Print from other apps
 
-Tap Print in any app and pick **MX920 with Flipside**. Canon's entry for the same printer stays in the
-list. Double-sided is under the print screen's options; paper type and quality are under **More options**.
+1. Tap Print in the other app, open the printer list and pick **MX920 with Flipside**. Canon's entry for
+   the same printer stays in the list.
+2. Pull down the options. The first time, set **Two-sided** to **Long edge**. After that Android starts
+   with what's under **Usual choices** in this app's settings, which is both sides.
+3. Paper type and quality are under **More options**.
+
+The first time, Android warns that the document may pass through a server. It says that about every
+print service you install. This app sends pages straight to the printer.
 
 ## Settings worth knowing
 

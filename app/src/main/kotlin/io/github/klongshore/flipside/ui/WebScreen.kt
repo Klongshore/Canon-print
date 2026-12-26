@@ -58,7 +58,7 @@ fun WebScreen(model: MainModel, back: () -> Unit) {
 
     Page("Print a web page", back, scroll = false, bottom = {
         BottomAction {
-            Text("Android's print screen opens next. Pick MX920 with Flipside there.", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+            Text("Android's print screen opens next. Pick MX920 with Flipside, then check Two-sided.", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
             Button({ printPage(context, web) }, enabled = loaded && !loading) { Text("Print") }
         }
     }) {

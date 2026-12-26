@@ -12,7 +12,7 @@ where a list is missing, the MX920's own options from its manual were used.
 
 | Feature | State | Notes |
 |---|---|---|
-| Print from any app's Print menu (Canon Print Service) | Built, not tried on an MX920 | Shows as "MX920 with Flipside" |
+| Print from any app's Print menu (Canon Print Service) | Built, not tried on an MX920 | Shows as "MX920 with Flipside". Two-sided is chosen already from the second print on |
 | Two-sided, long and short edge | Built, not tried on an MX920 | Letter, A4, A5 and B5 plain paper. Canon's apps no longer offer it on this model |
 | Guided flip: two-sided by loading the stack again | Built, not tried on an MX920 | Fallback if the printer won't turn paper over for the app |
 | Share a file to the app | Built | Pictures, PDFs and web links |
@@ -28,7 +28,7 @@ where a list is missing, the MX920's own options from its manual were used.
 | 2 or 4 pages per side | Built | |
 | Print photos, one or many | Built, not tried on an MX920 | Any picture Android can open, not only JPEG |
 | Crop and turn photos, change their order | Built | |
-| Print PDFs | Built, not tried on an MX920 | Not PDFs with a password |
+| Print PDFs | Built, not tried on an MX920 | Not PDFs with a password. Answers typed into a PDF form showed up in tests on Android 15 but not on Android 10. If they're missing, print the form from the app you filled it in with |
 | Print Word, Excel and PowerPoint files | Not possible inside the app | Android can't draw them. Open the file in its own app and tap Print there; two-sided works the same |
 | Print web pages | Built, not tried on an MX920 | |
 | Photograph a page, straighten it, print or save it | Built | |
