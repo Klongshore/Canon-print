@@ -98,11 +98,11 @@ fun <T> Choice(label: String, options: List<T>, selected: T, name: (T) -> String
 
 @Composable
 fun Toggle(label: String, on: Boolean, enabled: Boolean = true, note: String? = null, onChange: (Boolean) -> Unit) = Row(
-    Modifier.fillMaxWidth().heightIn(min = 56.dp).toggleable(on, enabled, Role.Switch, onChange).padding(vertical = 6.dp),
+    Modifier.fillMaxWidth().heightIn(min = 56.dp).toggleable(value = on, enabled = enabled, role = Role.Switch, onValueChange = onChange).padding(vertical = 6.dp),
     verticalAlignment = Alignment.CenterVertically,
 ) {
     Column(Modifier.weight(1f)) {
-        Text(label, style = MaterialTheme.typography.bodyLarge, color = if (enabled) LocalContentColor.current else MaterialTheme.colorScheme.outline)
+        Text(label, style = MaterialTheme.typography.bodyLarge, color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline)
         if (note != null) Note(note)
     }
     Spacer(Modifier.width(12.dp))

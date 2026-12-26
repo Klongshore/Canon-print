@@ -71,7 +71,7 @@ fun HelpScreen(back: () -> Unit) {
         SectionTitle("From Canon")
         LinkRow(Icons.AutoMirrored.Filled.MenuBook, "MX920 manual") { openLink(context, "https://ij.manual.canon/ij/webmanual/Manual/M/MX920%20series/EN/CNT/Top.html") }
         LinkRow(Icons.Default.Download, "MX922 support page", "Drivers, manuals and supplies") { openLink(context, "https://www.usa.canon.com/support/p/pixma-mx922") }
-        LinkRow(Icons.Default.Palette, "Creative Park", "Paper crafts, cards and calendars to print") { openLink(context, "https://creativepark.canon/en/index.html") }
+        LinkRow(Icons.Default.Palette, "Creative Park", "Paper crafts, cards and calendars to print") { openLink(context, "https://creativepark.canon/") }
     }
 }
 

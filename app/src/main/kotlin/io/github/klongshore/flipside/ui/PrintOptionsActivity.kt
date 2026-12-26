@@ -45,13 +45,14 @@ class PrintOptionsActivity : ComponentActivity() {
     }
 
     private fun save(job: PrintJobInfo, s: PrintSettings) {
-        val changed = PrintJobInfo.Builder(job)
-            .putAdvancedOption(FlipsidePrintService.OPTION_TYPE, s.type.name)
-            .putAdvancedOption(FlipsidePrintService.OPTION_QUALITY, s.quality.name)
-            .putAdvancedOption(FlipsidePrintService.OPTION_BORDERLESS, s.borderless.toString())
-            .putAdvancedOption(FlipsidePrintService.OPTION_PER_SIDE, s.pagesPerSide.toString())
-            .putAdvancedOption(FlipsidePrintService.OPTION_FLIP, s.guidedFlip.toString())
-            .build()
+        val changed = PrintJobInfo.Builder(job).run {
+            putAdvancedOption(FlipsidePrintService.OPTION_TYPE, s.type.name)
+            putAdvancedOption(FlipsidePrintService.OPTION_QUALITY, s.quality.name)
+            putAdvancedOption(FlipsidePrintService.OPTION_BORDERLESS, s.borderless.toString())
+            putAdvancedOption(FlipsidePrintService.OPTION_PER_SIDE, s.pagesPerSide.toString())
+            putAdvancedOption(FlipsidePrintService.OPTION_FLIP, s.guidedFlip.toString())
+            build()
+        }
         setResult(RESULT_OK, Intent().putExtra(PrintService.EXTRA_PRINT_JOB_INFO, changed))
         finish()
     }

@@ -35,7 +35,9 @@ android {
     }
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
         }
     }
@@ -74,5 +76,6 @@ dependencies {
     androidTestImplementation(libs.test.runner)
     androidTestImplementation(libs.test.ext)
     androidTestImplementation(libs.espresso)
+    androidTestImplementation(libs.uiautomator)
     debugImplementation(libs.compose.ui.test.manifest)
 }
