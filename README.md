@@ -96,5 +96,7 @@ python3 tools/pretend_scanner.py --host 0.0.0.0 --port-offset 10000
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
+The **Build** workflow on GitHub does the same on Android 10 and 15 when you start it by hand under Actions.
+
 In the app on an emulator, type `10.0.2.2:6310+10000` as the printer's address. The pretend printer saves
 every side it receives as a picture.
