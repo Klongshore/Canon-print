@@ -13,8 +13,8 @@ where a list is missing, the MX920's own options from its manual were used.
 
 | Feature | State | Notes |
 |---|---|---|
-| Print from any app's Print menu (Canon Print Service) | Built, not tried on an MX920 | Shows as "MX920 with Flipside". Two-sided is chosen already from the second print on |
-| Two-sided, long edge | Works on an MX920 (2026-12-26) | Tried with the double-sided test sheet: both sides printed, upright. Letter, A4, A5 and B5 plain paper. Canon's apps no longer offer it on this model |
+| Print from any app's Print menu (Canon Print Service) | Works on an MX920 (2026-12-26) | Shows as "MX920 with Flipside". Two-sided is chosen already from the second print on |
+| Two-sided, long edge | Works on an MX920 (2026-12-26) | Tried with the double-sided test sheet (both sides, upright), pictures and the Print menu. Letter, A4, A5 and B5 plain paper. Canon's apps no longer offer it on this model |
 | Two-sided, short edge | Built, not tried on an MX920 | Same papers |
 | Guided flip: two-sided by loading the stack again | Built, not tried on an MX920 | Fallback if the printer won't turn paper over for the app |
 | Share a file to the app | Built | Pictures, PDFs and web links |
@@ -28,7 +28,7 @@ where a list is missing, the MX920's own options from its manual were used.
 | Quality: fast, standard, high | Built, not tried on an MX920 | An owner's printer lists only standard and high over Wi-Fi, so fast may print as standard |
 | Portrait and landscape | Built | Each page or picture is turned to suit the paper |
 | 2 or 4 pages per side | Built | |
-| Print photos, one or many | Built, not tried on an MX920 | Any picture Android can open, not only JPEG |
+| Print photos, one or many | Works on an MX920 (2026-12-26) | Tried two-sided on plain paper. Any picture Android can open, not only JPEG |
 | Crop and turn photos, change their order | Built | |
 | Print PDFs | Built, not tried on an MX920 | Not PDFs with a password. Answers typed into a PDF form showed up in tests on Android 15 but not on Android 10. If they're missing, print the form from the app you filled it in with |
 | Print Word, Excel and PowerPoint files | Not possible inside the app | Android can't draw them. Open the file in its own app and tap Print there; two-sided works the same |
@@ -46,6 +46,7 @@ where a list is missing, the MX920's own options from its manual were used.
 
 | Feature | State | Notes |
 |---|---|---|
+| Scan a page | Works on an MX920 (2026-12-26) | One page was tried; which source and settings weren't noted, so the lines below stay as they are |
 | Scan from the glass, 75 to 2400 dpi | Built, not tried on an MX920 | 2400 dpi for areas up to 5x7 in; 1200 for whole pages |
 | Scan from the feeder, one side or both sides | Built, not tried on an MX920 | Up to 600 dpi; both sides for Letter and A4 |
 | Document or photo, color, gray, black and white, size | Built, not tried on an MX920 | |
