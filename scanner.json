@@ -1,0 +1,264 @@
+{
+ "warnings": [],
+ "events": [
+  {
+   "kind": "job",
+   "dev": 2,
+   "host": "Android",
+   "user": "Flipside Print",
+   "title": "Scan"
+  },
+  {
+   "kind": "xml",
+   "op": "StartJob",
+   "result": "OK"
+  },
+  {
+   "kind": "xml",
+   "op": "VendorCmd",
+   "result": "OK"
+  },
+  {
+   "kind": "session"
+  },
+  {
+   "kind": "gamma",
+   "mid": 47845,
+   "last": 65535
+  },
+  {
+   "kind": "gamma",
+   "mid": 47845,
+   "last": 65535
+  },
+  {
+   "kind": "gamma",
+   "mid": 47845,
+   "last": 65535
+  },
+  {
+   "kind": "params",
+   "source": 2,
+   "duplex": 3,
+   "duplex2": 3,
+   "calibrate": 1,
+   "xdpi": 300,
+   "ydpi": 300,
+   "x": 0,
+   "y": 0,
+   "w": 2560,
+   "h": 3300,
+   "colour": 8,
+   "bpp": 24
+  },
+  {
+   "kind": "page",
+   "side": 1,
+   "back": false,
+   "rotated": false,
+   "lines": 3300
+  },
+  {
+   "kind": "page-end",
+   "flags": 40
+  },
+  {
+   "kind": "close",
+   "dev": 2
+  },
+  {
+   "kind": "job",
+   "dev": 2,
+   "host": "Android",
+   "user": "Flipside Print",
+   "title": "Scan"
+  },
+  {
+   "kind": "params",
+   "source": 2,
+   "duplex": 3,
+   "duplex2": 3,
+   "calibrate": 0,
+   "xdpi": 300,
+   "ydpi": 300,
+   "x": 0,
+   "y": 0,
+   "w": 2560,
+   "h": 3300,
+   "colour": 8,
+   "bpp": 24
+  },
+  {
+   "kind": "page",
+   "side": 2,
+   "back": true,
+   "rotated": true,
+   "lines": 3300
+  },
+  {
+   "kind": "page-end",
+   "flags": 40
+  },
+  {
+   "kind": "close",
+   "dev": 2
+  },
+  {
+   "kind": "job",
+   "dev": 2,
+   "host": "Android",
+   "user": "Flipside Print",
+   "title": "Scan"
+  },
+  {
+   "kind": "params",
+   "source": 2,
+   "duplex": 3,
+   "duplex2": 3,
+   "calibrate": 0,
+   "xdpi": 300,
+   "ydpi": 300,
+   "x": 0,
+   "y": 0,
+   "w": 2560,
+   "h": 3300,
+   "colour": 8,
+   "bpp": 24
+  },
+  {
+   "kind": "page",
+   "side": 3,
+   "back": false,
+   "rotated": false,
+   "lines": 3300
+  },
+  {
+   "kind": "page-end",
+   "flags": 40
+  },
+  {
+   "kind": "close",
+   "dev": 2
+  },
+  {
+   "kind": "job",
+   "dev": 2,
+   "host": "Android",
+   "user": "Flipside Print",
+   "title": "Scan"
+  },
+  {
+   "kind": "params",
+   "source": 2,
+   "duplex": 3,
+   "duplex2": 3,
+   "calibrate": 0,
+   "xdpi": 300,
+   "ydpi": 300,
+   "x": 0,
+   "y": 0,
+   "w": 2560,
+   "h": 3300,
+   "colour": 8,
+   "bpp": 24
+  },
+  {
+   "kind": "page",
+   "side": 4,
+   "back": true,
+   "rotated": true,
+   "lines": 3300
+  },
+  {
+   "kind": "page-end",
+   "flags": 56
+  },
+  {
+   "kind": "abort",
+   "running": false
+  },
+  {
+   "kind": "xml",
+   "op": "EndJob",
+   "result": "OK"
+  },
+  {
+   "kind": "close",
+   "dev": 2
+  },
+  {
+   "kind": "job",
+   "dev": 2,
+   "host": "Android",
+   "user": "Flipside Print",
+   "title": "Scan"
+  },
+  {
+   "kind": "xml",
+   "op": "StartJob",
+   "result": "OK"
+  },
+  {
+   "kind": "xml",
+   "op": "VendorCmd",
+   "result": "OK"
+  },
+  {
+   "kind": "session"
+  },
+  {
+   "kind": "gamma",
+   "mid": 47845,
+   "last": 65535
+  },
+  {
+   "kind": "gamma",
+   "mid": 47845,
+   "last": 65535
+  },
+  {
+   "kind": "gamma",
+   "mid": 47845,
+   "last": 65535
+  },
+  {
+   "kind": "params",
+   "source": 1,
+   "duplex": 1,
+   "duplex2": 0,
+   "calibrate": 1,
+   "xdpi": 300,
+   "ydpi": 300,
+   "x": 0,
+   "y": 0,
+   "w": 2560,
+   "h": 3300,
+   "colour": 8,
+   "bpp": 24
+  },
+  {
+   "kind": "page",
+   "side": 1,
+   "back": false,
+   "rotated": false,
+   "lines": 3300
+  },
+  {
+   "kind": "page-end",
+   "flags": 40
+  },
+  {
+   "kind": "abort",
+   "running": false
+  },
+  {
+   "kind": "xml",
+   "op": "EndJob",
+   "result": "OK"
+  },
+  {
+   "kind": "close",
+   "dev": 2
+  }
+ ]
+}
