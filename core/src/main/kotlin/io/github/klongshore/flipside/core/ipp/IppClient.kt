@@ -66,7 +66,7 @@ open class IppClient(val address: PrinterAddress, private val user: String = "Fl
     open fun printerInfo(): PrinterInfo = PrinterInfo(
         call(Operation.GET_PRINTER_ATTRIBUTES, listOf(operationGroup(
             IppAttribute("requesting-user-name", Tag.NAME, user),
-            IppAttribute("requested-attributes", Tag.KEYWORD, "all", "media-col-database"),
+            IppAttribute("requested-attributes", Tag.KEYWORD, "all"),
         ))),
     )
 

@@ -3,6 +3,7 @@
 API=$1; OUT=/tmp/device; mkdir -p $OUT/shots $OUT/printed
 SDK=$ANDROID_HOME; export PATH=$SDK/cmdline-tools/latest/bin:$SDK/platform-tools:$SDK/emulator:$PATH
 sudo chmod 666 /dev/kvm
+export ANDROID_AVD_HOME=/tmp/avd; mkdir -p $ANDROID_AVD_HOME
 IMAGE="system-images;android-$API;google_apis;x86_64"
 yes | sdkmanager "$IMAGE" emulator platform-tools > /dev/null 2>&1
 echo no | avdmanager create avd -n t -k "$IMAGE" -d pixel_6 --force > /dev/null
@@ -15,7 +16,7 @@ SCAN=$!
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk; adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 P=io.github.klongshore.flipside
 adb logcat -c
-timeout 900 adb shell am instrument -w $P.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee $OUT/result.txt | tail -60
+timeout 900 adb shell am instrument -w $P.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee $OUT/result.txt | tail -60 | cut -c1-300
 adb logcat -d -v brief '*:W' | grep -iE 'AndroidRuntime|flipside|PrintSpooler' | tail -300 > $OUT/logcat.txt
 adb pull /sdcard/Android/data/$P/files/shots $OUT/ > /dev/null 2>&1
 # The same pictures in the shape of a tablet, in the dark.

@@ -49,9 +49,9 @@ fun FindScreen(back: () -> Unit) {
         if (printer == null) { problem = "Type the address the way the printer shows it, like 192.168.1.20."; return }
         checking = true; problem = null
         scope.launch {
-            val report = PrinterStatus.ask(printer)
+            val (located, report) = PrinterStatus.locate(printer)
             checking = false
-            if (report.online || report.scanner != null) choose(printer.copy(name = report.info?.name?.ifBlank { null } ?: "Canon MX920"))
+            if (report.online || report.scanner != null) choose(located.copy(name = report.info?.name?.ifBlank { null } ?: "Canon MX920"))
             else problem = "Nothing answered at ${printer.host}. Check the address and that the printer is on."
         }
     }
@@ -59,11 +59,11 @@ fun FindScreen(back: () -> Unit) {
     Page("Find your printer", back) {
         Note("The printer has to be on and on the same Wi-Fi as this device. The MX920 only uses 2.4 GHz Wi-Fi, which most routers share with 5 GHz.")
         for (p in found) Panel {
-            LinkRow(Icons.Default.Print, p.name, p.host) { choose(p) }
+            LinkRow(Icons.Default.Print, p.name, p.host) { if (!checking) { checking = true; scope.launch { val (located, _) = PrinterStatus.locate(p); checking = false; choose(located) } } }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-            Note(if (found.isEmpty()) "Looking for printers" else "Still looking")
+            Note(if (checking) "Checking the printer" else if (found.isEmpty()) "Looking for printers" else "Still looking")
         }
         SectionTitle("Or type its address")
         Note("On the printer, press Menu, then choose Setup, Device settings, LAN settings, Confirm LAN settings, WLAN setting list. Look for the IPv4 address.")
@@ -85,5 +85,6 @@ fun parseAddress(text: String): SavedPrinter? {
     val (host, port, offset) = m.destructured
     if (host.all { it.isDigit() || it == '.' } && !Regex("""(\d{1,3}\.){3}\d{1,3}""").matches(host)) return null
     if (host.split('.').any { it.isEmpty() || (it.toIntOrNull() ?: 0) > 255 && host.all { c -> c.isDigit() || c == '.' } }) return null
-    return SavedPrinter(host, host, port.toIntOrNull()?.takeIf { it in 1..65535 } ?: 631, canonPortOffset = offset.toIntOrNull() ?: 0)
+    if (port.isNotEmpty() && port.toInt() !in 1..65535) return null
+    return SavedPrinter(host, host, port.toIntOrNull() ?: 631, canonPortOffset = offset.toIntOrNull() ?: 0)
 }

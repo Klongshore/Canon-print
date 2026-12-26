@@ -345,7 +345,6 @@ If the socket broke in the middle of a reply, open a new session + connection an
 
 ### 2.12 Worked examples (checked byte for byte with scanimage's own packets [P])
 
-`/tmp/spec-tools/worked_example.py flat|duplex` prints them.
 
 **A. Flatbed, Letter, 300 dpi, colour**: x 0, y 0, w 2550 -> W 2560 (0A00), h 3300 (0CE4); line 7680 bytes, page 25 344 000 bytes; keep the first 2550 pixels of each line.
 
@@ -446,31 +445,12 @@ For the app's printing IPP/URF is the better way; BJNP 8611 is useful for ink an
 - Owner's report: https://alioth-lists.debian.net/pipermail/sane-devel/2013-October/031811.html ; ADF hang thread: https://alioth-lists.debian.net/pipermail/sane-devel/2017-September/035627.html
 
 ---------------------------------------------------------------------------------------------------
-## 5. Running the real scanimage against a fake on localhost [P]
+## 5. Checking it against real scanner software [P]
 
-Ubuntu 24.04: `apt install sane-utils`. A private configuration directory (nothing in /etc changes):
-```
-/tmp/spec-tools/sane.d/dll.conf      pixma
-/tmp/spec-tools/sane.d/pixma.conf    auto_detection=no
-                                     bjnp://127.0.0.1
-SANE_CONFIG_DIR=/tmp/spec-tools/sane.d scanimage -L
-  device `pixma:MX920_127.0.0.1' is a CANON Canon PIXMA MX920 Series multi-function peripheral
-scanimage -d pixma:MX920_127.0.0.1 --source "ADF Duplex" --mode Gray --resolution 300 --batch=p%d.pnm
-```
-Other port: `bjnp://127.0.0.1:18612`. Broadcast discovery skips the loopback interface; it was tested with two network namespaces.
-The fake must answer UDP discover and identity on 8612 with `MDL:MX920 series`. No product id is needed.
-Sources are called `Flatbed`, `Automatic Document Feeder`, `ADF Duplex`; modes `Color`, `Gray`, `Lineart`.
-
-### Tools (our own code, MIT)
-- `/tmp/spec-tools/fake_mx920.py`: the fake. Prints `READY ...` when listening; `--report FILE` writes warnings and events as JSON on SIGTERM; a clean client gives **zero warnings**.
-  Useful options: `--port-offset 10000 --pages N --sheet-length 14 --last-flag 0x28 --joint-end --chunk 1400 --split-tcp 7 --block N --busy 2 --fail-at 4 --block-delay 300 --empty-read zero --back-upright --ink BK=15,Y=0 --paper-out --status-format xml --throttle 3 --print-file F`.
-  By default backs are turned by 180 degrees, the last side ends with 38, and reading past the end is met with silence, as SANE describes.
-  `expected_rows()` returns the pixels a client must get, so any test can compare without SANE.
-- `check_scans.py [flat|adf|all]`: runs scanimage and compares every pixel. `worked_example.py`: section 2.12.
-
-### Results
-Pixel-exact: flatbed 75/150/300/600 colour and grey full size; windows with odd offsets at 75/300/600/1200/2400; feeder 3 sheets at 75..600; duplex 2 sheets at 75..600; last flag 38 and 28; legal length; empty feeder; busy start; cancel and scan again; 1.4 KB and 8 KB pieces.
-Failed, for reasons in SANE 1.2.1 and not in the protocol: (a) replies whose header is split over TCP segments (it reads the header once; fixed in git); (b) replies that are an exact multiple of the piece size, 1.6.
+SANE's own `scanimage` (1.2.1) scans from `tools/pretend_scanner.py` without knowing it isn't an MX920. To repeat it on
+Ubuntu, install `sane-utils`, start the pretend scanner, and point `SANE_CONFIG_DIR` at a folder with two files:
+`dll.conf` containing `pixma`, and `pixma.conf` containing `auto_detection=no` and `bjnp://127.0.0.1`.
+Every pixel was right on the glass at 75 to 600 dpi, in windows up to 2400 dpi, and through the feeder on one and both sides.
 
 ---------------------------------------------------------------------------------------------------
 ## 6. Order of trials on the real MX920

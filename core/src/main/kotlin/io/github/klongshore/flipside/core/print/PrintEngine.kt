@@ -76,10 +76,7 @@ class PrintEngine(
         firstSheet: Int = 0,
         progress: (PrintProgress) -> Unit = {},
     ) {
-        val info = try { client.printerInfo() } catch (e: IOException) {
-            if (cancelled) throw PrintCancelled()
-            throw PrintStopped(firstSheet, "The printer didn't answer. Check that it's on and on the same Wi-Fi.", e)
-        }
+        val info = greet(firstSheet)
         if (!info.takesUrf && info.formats.isNotEmpty()) {
             throw PrintStopped(firstSheet, "This printer doesn't list the page format this app sends.")
         }
@@ -103,6 +100,18 @@ class PrintEngine(
             done += batch.size
             progress(PrintProgress(done, sheets.size))
         }
+    }
+
+    /** The first question can go unanswered while the printer wakes up. */
+    private fun greet(firstSheet: Int): PrinterInfo {
+        var problem: IOException? = null
+        repeat(3) {
+            checkCancelled()
+            try { return client.printerInfo() } catch (e: IOException) { problem = e }
+            pause(2_000)
+        }
+        checkCancelled()
+        throw PrintStopped(firstSheet, "The printer didn't answer. Check that it's on and on the same Wi-Fi.", problem)
     }
 
     private fun sendBatch(

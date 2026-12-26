@@ -247,7 +247,7 @@ def handler(printer):
         protocol_version = "HTTP/1.1"
         def log_message(self, *a): pass
         def do_GET(self):
-            self.answer(200, "text/html", b"<html><body>Pretend MX920</body></html>")
+            self.answer(200, "text/html", b"<html><head><title>Pretend MX920</title></head><body><h1>Pretend MX920</h1>" + b"<p>A page of text that is long enough to need more than one side of paper when it is printed.</p>" * 60 + b"</body></html>")
         def answer(self, code, kind, body):
             self.send_response(code); self.send_header("Content-Type", kind); self.send_header("Content-Length", str(len(body)))
             self.send_header("Connection", "close"); self.end_headers(); self.wfile.write(body); self.close_connection = True

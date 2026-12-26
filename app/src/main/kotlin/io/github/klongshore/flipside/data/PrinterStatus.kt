@@ -58,6 +58,21 @@ class PrinterStatus(private val prefs: Prefs, private val scope: CoroutineScope)
     fun reset() { job?.cancel(); job = null; state.value = StatusReport() }
 
     companion object {
+        /**
+         * Finds the path the printer takes jobs at. Discovery names it, but a typed address doesn't,
+         * and older printers use other paths than today's standard one.
+         */
+        suspend fun locate(printer: SavedPrinter): Pair<SavedPrinter, StatusReport> {
+            val first = ask(printer)
+            if (first.info != null || !first.online) return printer to first
+            for (path in listOf("/ipp/print", "/ipp/printer", "/ipp", "/").filter { it != printer.path }) {
+                val other = printer.copy(path = path)
+                val info = withContext(Dispatchers.IO) { runCatching { IppClient(other.address).printerInfo() }.getOrNull() } ?: continue
+                return other to first.copy(info = info, infoError = null)
+            }
+            return printer to first
+        }
+
         suspend fun ask(printer: SavedPrinter): StatusReport = withContext(Dispatchers.IO) {
             coroutineScope {
                 val info = async { runCatching { IppClient(printer.address).printerInfo() } }
