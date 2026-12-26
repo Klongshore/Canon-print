@@ -6,8 +6,8 @@ which Canon's own apps no longer do on this model, and it scans, copies and show
 It isn't made or supported by Canon. It has no ads, accounts or tracking, and pages go straight from
 your device to the printer over your own network.
 
-> **Not tried on a real MX920 yet.** Everything passes tests against a pretend printer and a pretend
-> scanner. Start with the test below. [FEATURES.md](FEATURES.md) lists every feature and its state.
+> **Two-sided printing works on a real MX920.** The double-sided test sheet came out right on 2026-12-26.
+> Everything else has only been tested against a pretend printer and a pretend scanner. [FEATURES.md](FEATURES.md) lists every feature and its state.
 
 ## Install
 

@@ -5,6 +5,7 @@ pages, store listings and the MX920 manual. Canon doesn't publish every option o
 where a list is missing, the MX920's own options from its manual were used.
 
 - **Built** means it's in the app and doesn't depend on how the printer answers.
+- **Works on an MX920** means it was tried on the real printer, on the date shown.
 - **Built, not tried on an MX920** means it passes tests against a pretend printer or scanner only.
 - **Not possible** says why, and what the app does instead.
 
@@ -13,7 +14,8 @@ where a list is missing, the MX920's own options from its manual were used.
 | Feature | State | Notes |
 |---|---|---|
 | Print from any app's Print menu (Canon Print Service) | Built, not tried on an MX920 | Shows as "MX920 with Flipside". Two-sided is chosen already from the second print on |
-| Two-sided, long and short edge | Built, not tried on an MX920 | Letter, A4, A5 and B5 plain paper. Canon's apps no longer offer it on this model |
+| Two-sided, long edge | Works on an MX920 (2026-12-26) | Tried with the double-sided test sheet: both sides printed, upright. Letter, A4, A5 and B5 plain paper. Canon's apps no longer offer it on this model |
+| Two-sided, short edge | Built, not tried on an MX920 | Same papers |
 | Guided flip: two-sided by loading the stack again | Built, not tried on an MX920 | Fallback if the printer won't turn paper over for the app |
 | Share a file to the app | Built | Pictures, PDFs and web links |
 | Find the printer on the network, or type its address | Built, not tried on an MX920 | Looks the AirPrint way and Canon's own way |
