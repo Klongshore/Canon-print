@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Flipside Print</string>
+    <string name="share_print">Print with Flipside</string>
+    <string name="print_options">Paper and quality</string>
+</resources>
