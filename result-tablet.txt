@@ -1,0 +1,8 @@
+
+io.github.klongshore.flipside.DeviceTest:...
+
+Time: 37.005
+
+OK (3 tests)
+
+
