@@ -1,0 +1,213 @@
+   0.008 READY 0.0.0.0 printer=18611 scanner=18612
+  27.734 udp18612 identity
+  27.740 udp18611 printer status
+  31.636 udp18612 identity
+  31.724 udp18611 printer status
+  32.352 udp18611 printer status
+  32.435 udp18612 identity
+  77.488 udp18611 printer status
+  77.488 udp18612 identity
+  78.119 udp18611 printer status
+  78.124 udp18612 identity
+  86.378 udp18611 printer status
+  86.393 udp18612 identity
+  87.137 udp18611 printer status
+  87.181 udp18612 identity
+  88.136 udp18612 job details host='Android' user='Flipside Print' title='Scan' -> session 0101
+  88.137 tcp18612 connection from 127.0.0.1
+  88.139 XML StartJob -> OK 
+  88.142 XML VendorCmd -> OK 
+  88.166 start session
+  88.179 gamma table 1: [0]=0 [512]=47845 [1023]=65535
+  88.188 gamma table 2: [0]=0 [512]=47845 [1023]=65535
+  88.192 gamma table 3: [0]=0 [512]=47845 [1023]=65535
+  88.202 scan parameters {'source': 1, 'duplex': 1, 'duplex2': 0, 'calibrate': 1, 'xdpi': 300, 'ydpi': 300, 'x': 0, 'y': 0, 'w': 2560, 'h': 3300, 'colour': 8, 'bpp': 24}
+  88.202   raw 0101010000010000812c812c000000000000000000000a0000000ce408180001ff8100020100000000000000000000000100000000000003
+  88.204 start scan: side 1, 3300 lines of 7680 bytes
+  88.205 status -> calibrating
+  89.210 status -> ready
+  89.212 image block: nothing yet
+  89.224 image block: 200007 bytes, flags 00
+  89.320 image block: 200007 bytes, flags 00
+  89.347 image block: 200007 bytes, flags 00
+  89.392 image block: 200007 bytes, flags 00
+  89.449 image block: 200007 bytes, flags 00
+  89.478 image block: 200007 bytes, flags 00
+  89.533 image block: nothing yet
+  89.556 image block: 200007 bytes, flags 00
+  89.601 image block: 200007 bytes, flags 00
+  89.648 image block: 200007 bytes, flags 00
+  89.689 image block: 200007 bytes, flags 00
+  89.742 image block: 200007 bytes, flags 00
+  89.806 image block: 200007 bytes, flags 00
+  89.875 image block: nothing yet
+  89.888 image block: 200007 bytes, flags 00
+  89.911 image block: 200007 bytes, flags 00
+  89.992 image block: 200007 bytes, flags 00
+  90.092 image block: 200007 bytes, flags 00
+  90.175 image block: 200007 bytes, flags 00
+  90.303 image block: 200007 bytes, flags 00
+  90.394 image block: nothing yet
+  90.409 image block: 200007 bytes, flags 00
+  90.473 image block: 200007 bytes, flags 00
+  90.498 image block: 200007 bytes, flags 00
+  90.524 image block: 200007 bytes, flags 00
+  90.659 image block: 200007 bytes, flags 00
+  90.720 image block: 200007 bytes, flags 00
+  90.767 image block: nothing yet
+  90.797 image block: 200007 bytes, flags 00
+  90.962 image block: 200007 bytes, flags 00
+  91.058 image block: 200007 bytes, flags 00
+  91.173 image block: 200007 bytes, flags 00
+  91.259 image block: 200007 bytes, flags 00
+  91.358 image block: 200007 bytes, flags 00
+  91.405 image block: nothing yet
+  91.422 image block: 200007 bytes, flags 00
+  91.577 image block: 200007 bytes, flags 00
+  91.610 image block: 200007 bytes, flags 00
+  91.740 image block: 200007 bytes, flags 00
+  91.842 image block: 200007 bytes, flags 00
+  91.945 image block: 200007 bytes, flags 00
+  92.087 image block: nothing yet
+  92.147 image block: 200007 bytes, flags 00
+  92.279 image block: 200007 bytes, flags 00
+  92.301 image block: 200007 bytes, flags 00
+  92.424 image block: 200007 bytes, flags 00
+  92.506 image block: 200007 bytes, flags 00
+  92.680 image block: 200007 bytes, flags 00
+  92.773 image block: nothing yet
+  92.799 image block: 200007 bytes, flags 00
+  92.841 image block: 200007 bytes, flags 00
+  92.887 image block: 200007 bytes, flags 00
+  92.956 image block: 200007 bytes, flags 00
+  93.087 image block: 200007 bytes, flags 00
+  93.107 image block: 200007 bytes, flags 00
+  93.152 image block: nothing yet
+  93.175 image block: 200007 bytes, flags 00
+  93.223 image block: 200007 bytes, flags 00
+  93.255 image block: 200007 bytes, flags 00
+  93.330 image block: 200007 bytes, flags 00
+  93.446 image block: 200007 bytes, flags 00
+  93.541 image block: 200007 bytes, flags 00
+  93.644 image block: nothing yet
+  93.681 image block: 200007 bytes, flags 00
+  93.752 image block: 200007 bytes, flags 00
+  93.809 image block: 200007 bytes, flags 00
+  93.912 image block: 200007 bytes, flags 00
+  94.041 image block: 200007 bytes, flags 00
+  94.136 image block: 200007 bytes, flags 00
+  94.313 image block: nothing yet
+  94.342 image block: 200007 bytes, flags 00
+  94.379 image block: 200007 bytes, flags 00
+  94.426 image block: 200007 bytes, flags 00
+  94.457 image block: 200007 bytes, flags 00
+  94.670 image block: 200007 bytes, flags 00
+  94.732 image block: 200007 bytes, flags 00
+  94.786 image block: nothing yet
+  94.806 image block: 200007 bytes, flags 00
+  94.859 image block: 200007 bytes, flags 00
+  94.944 image block: 200007 bytes, flags 00
+  95.018 image block: 200007 bytes, flags 00
+  95.092 image block: 200007 bytes, flags 00
+  95.217 image block: 200007 bytes, flags 00
+  95.287 image block: nothing yet
+  95.303 image block: 200007 bytes, flags 00
+  95.383 image block: 200007 bytes, flags 00
+  95.400 image block: 200007 bytes, flags 00
+  95.430 image block: 200007 bytes, flags 00
+  95.489 image block: 200007 bytes, flags 00
+  95.512 image block: 200007 bytes, flags 00
+  95.629 image block: nothing yet
+  95.643 image block: 200007 bytes, flags 00
+  95.689 image block: 200007 bytes, flags 00
+  95.800 image block: 200007 bytes, flags 00
+  95.821 image block: 200007 bytes, flags 00
+  95.944 image block: 200007 bytes, flags 00
+  95.999 image block: 200007 bytes, flags 00
+  96.064 image block: nothing yet
+  96.087 image block: 200007 bytes, flags 00
+  96.160 image block: 200007 bytes, flags 00
+  96.216 image block: 200007 bytes, flags 00
+  96.268 image block: 200007 bytes, flags 00
+  96.319 image block: 200007 bytes, flags 00
+  96.348 image block: 200007 bytes, flags 00
+  96.385 image block: nothing yet
+  96.406 image block: 200007 bytes, flags 00
+  96.480 image block: 200007 bytes, flags 00
+  96.543 image block: 200007 bytes, flags 00
+  96.565 image block: 200007 bytes, flags 00
+  96.610 image block: 200007 bytes, flags 00
+  96.687 image block: 200007 bytes, flags 00
+  96.716 image block: nothing yet
+  96.761 image block: 200007 bytes, flags 00
+  96.818 image block: 200007 bytes, flags 00
+  96.850 image block: 200007 bytes, flags 00
+  96.941 image block: 200007 bytes, flags 00
+  96.988 image block: 200007 bytes, flags 00
+  97.013 image block: 200007 bytes, flags 00
+  97.087 image block: nothing yet
+  97.105 image block: 200007 bytes, flags 00
+  97.158 image block: 200007 bytes, flags 00
+  97.222 image block: 200007 bytes, flags 00
+  97.312 image block: 200007 bytes, flags 00
+  97.354 image block: 200007 bytes, flags 00
+  97.381 image block: 200007 bytes, flags 00
+  97.418 image block: nothing yet
+  97.431 image block: 200007 bytes, flags 00
+  97.447 image block: 200007 bytes, flags 00
+  97.501 image block: 200007 bytes, flags 00
+  97.523 image block: 200007 bytes, flags 00
+  97.594 image block: 200007 bytes, flags 00
+  97.691 image block: 200007 bytes, flags 00
+  97.715 image block: nothing yet
+  97.736 image block: 200007 bytes, flags 00
+  97.787 image block: 200007 bytes, flags 00
+  97.814 image block: 200007 bytes, flags 00
+  97.848 image block: 200007 bytes, flags 00
+  97.889 image block: 200007 bytes, flags 00
+  97.947 image block: 200007 bytes, flags 00
+  97.986 image block: nothing yet
+  98.005 image block: 200007 bytes, flags 00
+  98.040 image block: 200007 bytes, flags 00
+  98.084 image block: 200007 bytes, flags 00
+  98.136 image block: 200007 bytes, flags 00
+  98.170 image block: 200007 bytes, flags 00
+  98.328 image block: 200007 bytes, flags 00
+  98.390 image block: nothing yet
+  98.405 image block: 143118 bytes, flags 20
+  98.432 image block: 0 bytes, flags 28 (end of side 1)
+  99.374 abort / close scan session
+  99.375 XML EndJob -> OK 
+  99.377 udp18612 close session 0101
+  99.378 tcp18612 ended: 
+ 104.327 udp18611 printer status
+ 104.330 udp18612 identity
+ 104.691 udp18611 printer status
+ 104.696 udp18612 identity
+ 105.178 udp18611 printer status
+ 105.179 udp18612 identity
+ 107.187 udp18611 printer status
+ 107.189 udp18612 identity
+ 107.723 udp18611 printer status
+ 107.723 udp18612 identity
+ 137.939 udp18611 printer status
+ 138.014 udp18612 identity
+ 138.650 udp18611 printer status
+ 138.654 udp18612 identity
+ 149.469 udp18611 printer status
+ 149.487 udp18612 identity
+ 166.684 udp18612 identity
+ 166.688 udp18611 printer status
+ 179.014 udp18611 printer status
+ 179.016 udp18612 identity
+ 179.580 udp18611 printer status
+ 179.584 udp18612 identity
+ 180.397 udp18612 identity
+ 180.398 udp18611 printer status
+ 180.852 udp18611 printer status
+ 180.880 udp18612 identity
+ 182.830 udp18611 printer status
+ 182.832 udp18612 identity
+ 182.880 udp18611 printer status
+ 182.882 udp18612 identity
+ 187.045 exit, 0 warnings

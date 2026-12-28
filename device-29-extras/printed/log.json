@@ -1,0 +1,250 @@
+[
+ {
+  "job": 1,
+  "name": "5 pictures",
+  "format": "image/urf",
+  "attributes": {
+   "sides": [
+    "two-sided-long-edge"
+   ],
+   "media-col": [
+    {
+     "media-size": [
+      {
+       "x-dimension": [
+        21590
+       ],
+       "y-dimension": [
+        27940
+       ]
+      }
+     ],
+     "media-type": [
+      "stationery"
+     ],
+     "media-source": [
+      "bottom"
+     ]
+    }
+   ],
+   "print-quality": [
+    4
+   ]
+  },
+  "pages": [
+   {
+    "width": 5100,
+    "height": 6600,
+    "dpi": 600,
+    "bits": 24,
+    "duplex": 3,
+    "quality": 4,
+    "type": 1,
+    "slot": 13,
+    "file": "job01-sheet1-front.png",
+    "inked_rows": 6364
+   },
+   {
+    "width": 5100,
+    "height": 6600,
+    "dpi": 600,
+    "bits": 24,
+    "duplex": 3,
+    "quality": 4,
+    "type": 1,
+    "slot": 13,
+    "file": "job01-sheet1-back.png",
+    "inked_rows": 6364
+   }
+  ],
+  "problems": [],
+  "page_count": 2,
+  "seconds": 2.5
+ },
+ {
+  "job": 2,
+  "name": "5 pictures",
+  "format": "image/urf",
+  "attributes": {
+   "sides": [
+    "two-sided-long-edge"
+   ],
+   "media-col": [
+    {
+     "media-size": [
+      {
+       "x-dimension": [
+        21590
+       ],
+       "y-dimension": [
+        27940
+       ]
+      }
+     ],
+     "media-type": [
+      "stationery"
+     ],
+     "media-source": [
+      "bottom"
+     ]
+    }
+   ],
+   "print-quality": [
+    4
+   ]
+  },
+  "pages": [
+   {
+    "width": 5100,
+    "height": 6600,
+    "dpi": 600,
+    "bits": 24,
+    "duplex": 3,
+    "quality": 4,
+    "type": 1,
+    "slot": 13,
+    "file": "job02-sheet1-front.png",
+    "inked_rows": 6364
+   },
+   {
+    "width": 5100,
+    "height": 6600,
+    "dpi": 600,
+    "bits": 24,
+    "duplex": 3,
+    "quality": 4,
+    "type": 1,
+    "slot": 13,
+    "file": "job02-sheet1-back.png",
+    "inked_rows": 6364
+   }
+  ],
+  "problems": [],
+  "page_count": 2,
+  "seconds": 1.7
+ },
+ {
+  "job": 3,
+  "name": "5 pictures",
+  "format": "image/urf",
+  "attributes": {
+   "sides": [
+    "two-sided-long-edge"
+   ],
+   "media-col": [
+    {
+     "media-size": [
+      {
+       "x-dimension": [
+        21590
+       ],
+       "y-dimension": [
+        27940
+       ]
+      }
+     ],
+     "media-type": [
+      "stationery"
+     ],
+     "media-source": [
+      "bottom"
+     ]
+    }
+   ],
+   "print-quality": [
+    4
+   ]
+  },
+  "pages": [
+   {
+    "width": 5100,
+    "height": 6600,
+    "dpi": 600,
+    "bits": 24,
+    "duplex": 3,
+    "quality": 4,
+    "type": 1,
+    "slot": 13,
+    "file": "job03-sheet1-front.png",
+    "inked_rows": 6364
+   },
+   {
+    "width": 5100,
+    "height": 6600,
+    "dpi": 600,
+    "bits": 24,
+    "duplex": 3,
+    "quality": 4,
+    "type": 1,
+    "slot": 13,
+    "file": "job03-sheet1-back.png",
+    "inked_rows": 0
+   }
+  ],
+  "problems": [],
+  "page_count": 2,
+  "seconds": 2.0
+ },
+ {
+  "job": 4,
+  "name": "Double-sided test",
+  "format": "image/urf",
+  "attributes": {
+   "sides": [
+    "two-sided-long-edge"
+   ],
+   "media-col": [
+    {
+     "media-size": [
+      {
+       "x-dimension": [
+        21590
+       ],
+       "y-dimension": [
+        27940
+       ]
+      }
+     ],
+     "media-type": [
+      "stationery"
+     ],
+     "media-source": [
+      "bottom"
+     ]
+    }
+   ],
+   "print-quality": [
+    4
+   ]
+  },
+  "pages": [
+   {
+    "width": 5100,
+    "height": 6600,
+    "dpi": 600,
+    "bits": 24,
+    "duplex": 3,
+    "quality": 4,
+    "type": 1,
+    "slot": 13,
+    "file": "job04-sheet1-front.png",
+    "inked_rows": 6360
+   },
+   {
+    "width": 5100,
+    "height": 6600,
+    "dpi": 600,
+    "bits": 24,
+    "duplex": 3,
+    "quality": 4,
+    "type": 1,
+    "slot": 13,
+    "file": "job04-sheet1-back.png",
+    "inked_rows": 6360
+   }
+  ],
+  "problems": [],
+  "page_count": 2,
+  "seconds": 2.4
+ }
+]
