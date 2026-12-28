@@ -14,7 +14,7 @@ where a list is missing, the MX920's own options from its manual were used.
 | Feature | State | Notes |
 |---|---|---|
 | Print from any app's Print menu (Canon Print Service) | Works on an MX920 (2026-12-26) | Shows as "MX920 with Flipside". Two-sided is chosen already from the second print on |
-| Two-sided, long edge | Works on an MX920 (2026-12-26) | Tried with the double-sided test sheet (both sides, upright), pictures and the Print menu. Letter, A4, A5 and B5 plain paper. Canon's apps no longer offer it on this model |
+| Two-sided, long edge | Works on an MX920 (2026-12-26) | Tried with the double-sided test sheet (both sides, upright), pictures and the Print menu. Letter, A4, A5 and B5 plain paper. Canon's apps no longer offer it on this model. The white border is the printer's own limit; the README has the sizes |
 | Two-sided, short edge | Built, not tried on an MX920 | Same papers |
 | Guided flip: two-sided by loading the stack again | Built, not tried on an MX920 | Fallback if the printer won't turn paper over for the app |
 | Share a file to the app | Built | Pictures, PDFs and web links |

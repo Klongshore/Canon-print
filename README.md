@@ -45,6 +45,19 @@ everything the printer says about itself.
 The first time, Android warns that the document may pass through a server. It says that about every
 print service you install. This app sends pages straight to the printer.
 
+## How close to the edge it prints
+
+These are Canon's own limits for the MX920. The app keeps pages inside them, so a white border is normal.
+
+| Paper | Sides | Top | Bottom |
+|---|---|---|---|
+| Letter, Legal | 6.4 mm left, 6.3 mm right | 3 mm, or 5 mm two-sided | 5 mm |
+| A4, A5, B5 | 3.4 mm | 3 mm, or 5 mm two-sided | 5 mm |
+| Photo paper, borderless | none | none | none |
+
+**Fit inside the margins** and the Print menu shrink a page that would run into the border. **Actual size**
+and **Fill and trim the edges** cut off what falls in it.
+
 ## Settings worth knowing
 
 - **Pages in one job** starts at 2, because MX920 owners report that long AirPrint jobs stop partway.

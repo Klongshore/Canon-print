@@ -30,7 +30,7 @@ fun TestScreen(back: () -> Unit, go: (String) -> Unit) {
 
     fun print(flip: Boolean) {
         val s = PrintSettings(duplex = Duplex.LONG_EDGE, scaling = Scaling.ACTUAL, guidedFlip = flip, paper = if (settings.print.paper == PaperSize.A4) PaperSize.A4 else PaperSize.LETTER)
-        app.printing.start(PrintRequest("Double-sided test", s) { PdfSource(TestPages.twoSided(Imports.newFile(context, ".pdf"))) })
+        app.printing.start(PrintRequest("Double-sided test", s) { PdfSource(TestPages.twoSided(Imports.newFile(context, ".pdf"), s.paper)) })
         printed = true; answered = false; result = null
         go(Route.PROGRESS)
     }
@@ -50,6 +50,7 @@ fun TestScreen(back: () -> Unit, go: (String) -> Unit) {
 
         SectionTitle("3. Look at the sheet")
         Text("Hold the side with the big 1 upright. Turn the sheet over from right to left, like a page in a book.")
+        Note("The white border outside the outer line is normal. The printer can't reach it on a two-sided sheet.")
         val now = settings.backTurn.value ?: PrinterInfo.turnsBack(info?.sheetBack ?: io.github.klongshore.flipside.core.ipp.SheetBack.ROTATED, Duplex.LONG_EDGE)
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton({

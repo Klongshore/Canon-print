@@ -6,17 +6,23 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
+import io.github.klongshore.flipside.core.layout.Duplex
+import io.github.klongshore.flipside.core.layout.EdgeLines
+import io.github.klongshore.flipside.core.layout.PaperSize
 import java.io.File
+import kotlin.math.roundToInt
 
 /** Draws the sheets that show how the printer behaves. */
 object TestPages {
-    /** Two Letter pages that make it obvious which side is which and which way up it is. */
-    fun twoSided(file: File) = write(file) { doc ->
-        page(doc, 612, 792) { c ->
-            side(c, "1", "FRONT", "Turn the sheet over from right to left, like a page in a book.", Color.rgb(15, 76, 92))
+    /** Two pages the size of [paper] that make it obvious which side is which and which way up it is. */
+    fun twoSided(file: File, paper: PaperSize) = write(file) { doc ->
+        val w = (paper.width * 72 / 2540.0).roundToInt()
+        val h = (paper.height * 72 / 2540.0).roundToInt()
+        page(doc, w, h) { c ->
+            side(c, paper, "1", "FRONT", "Turn the sheet over from right to left, like a page in a book.", Color.rgb(15, 76, 92))
         }
-        page(doc, 612, 792) { c ->
-            side(c, "2", "BACK", "This arrow should also point up, and it should be on the back of page 1.", Color.rgb(200, 90, 30))
+        page(doc, w, h) { c ->
+            side(c, paper, "2", "BACK", "This arrow should also point up, and it should be on the back of page 1.", Color.rgb(200, 90, 30))
         }
     }
 
@@ -49,21 +55,27 @@ object TestPages {
         }
     }
 
-    private fun side(c: Canvas, number: String, name: String, hint: String, color: Int) {
+    private fun side(c: Canvas, paper: PaperSize, number: String, name: String, hint: String, color: Int) {
+        val middle = c.width / 2f
         val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color }
-        c.drawPath(Path().apply { moveTo(306f, 70f); lineTo(376f, 160f); lineTo(236f, 160f); close() }, fill)
-        c.drawRect(286f, 158f, 326f, 210f, fill)
+        c.drawPath(Path().apply { moveTo(middle, 70f); lineTo(middle + 70, 160f); lineTo(middle - 70, 160f); close() }, fill)
+        c.drawRect(middle - 20, 158f, middle + 20, 210f, fill)
         val text = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color; textAlign = Paint.Align.CENTER; typeface = Typeface.DEFAULT_BOLD }
-        text.textSize = 230f; c.drawText(number, 306f, 420f, text)
-        text.textSize = 44f; c.drawText(name, 306f, 490f, text)
+        text.textSize = 230f; c.drawText(number, middle, 420f, text)
+        text.textSize = 44f; c.drawText(name, middle, 490f, text)
         text.typeface = Typeface.DEFAULT; text.textSize = 15f; text.color = Color.BLACK
-        c.drawText(hint, 306f, 530f, text)
+        c.drawText(hint, middle, 530f, text)
+        val m = paper.marginsFor(false, Duplex.LONG_EDGE)
         text.textSize = 12f
-        c.drawText("The lines below are 5, 10 and 15 mm from each edge. They show how close to the edge it prints.", 306f, 560f, text)
+        c.drawText("The outer line is as close to the edge as the printer can print on this paper:", middle, 560f, text)
+        c.drawText("${mm(m.left)} mm from the sides, ${mm(m.top)} mm from the top and bottom. The other two are 10 and 15 mm in.", middle, 576f, text)
         c.drawText("Top left corner of page $number", 150f, 60f, text)
-        val line = Paint().apply { this.color = Color.GRAY; style = Paint.Style.STROKE; strokeWidth = 0.6f }
-        for (mm in listOf(5, 10, 15)) { val d = mm * 72f / 25.4f; c.drawRect(d, d, 612 - d, 792 - d, line) }
+        val line = Paint().apply { this.color = Color.GRAY; style = Paint.Style.STROKE; strokeWidth = EdgeLines.STROKE.toFloat() }
+        for (b in EdgeLines.of(paper, Duplex.LONG_EDGE)) c.drawRect(b.left.toFloat(), b.top.toFloat(), b.right.toFloat(), b.bottom.toFloat(), line)
     }
+
+    /** Hundredths of a millimetre as "6.4" or "5". */
+    private fun mm(hundredths: Int) = (hundredths / 100.0).toString().removeSuffix(".0")
 
     private fun page(doc: PdfDocument, w: Int, h: Int, draw: (Canvas) -> Unit) {
         val page = doc.startPage(PdfDocument.PageInfo.Builder(w, h, doc.pages.size + 1).create())

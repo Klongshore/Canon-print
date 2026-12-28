@@ -67,6 +67,29 @@ class LayoutTest {
         assertEquals("5 mm at the top when two-sided", 118.0, clip.top, 0.5)
     }
 
+    @Test fun testSheetLines_printedAtActualSize_areNotTrimmed() {
+        for (paper in listOf(PaperSize.LETTER, PaperSize.A4)) {
+            val page = SourceSize(paper.width * 72 / 2540.0, paper.height * 72 / 2540.0, 72.0)
+            val cell = Placement.sides(listOf(page), PrintSettings(paper = paper, duplex = Duplex.LONG_EDGE, scaling = Scaling.ACTUAL), 600).single().cells[0]
+            val lines = EdgeLines.of(paper, Duplex.LONG_EDGE)
+            assertEquals(3, lines.size)
+            for (line in lines) {
+                val half = EdgeLines.STROKE / 2
+                val outer = Box(line.left - half, line.top - half, line.right + half, line.bottom + half).map(cell.transform)
+                assertTrue("$paper $outer in ${cell.clip}", outer.left >= cell.clip.left && outer.top >= cell.clip.top && outer.right <= cell.clip.right && outer.bottom <= cell.clip.bottom)
+            }
+            assertTrue("the outer line is at the limit", lines[0].map(cell.transform).left - cell.clip.left < 8)
+        }
+    }
+
+    @Test fun lineFiveMillimetresIn_twoSidedLetter_isLostAtTheSidesAndHalvedAtTheTop() {
+        val clip = Placement.sides(listOf(letter), PrintSettings(duplex = Duplex.LONG_EDGE, scaling = Scaling.ACTUAL), 600).single().cells[0].clip
+        val middle = 5 * 600 / 25.4
+        val half = 0.6 / 2 * 600 / 72
+        assertTrue("nothing left at the side", middle + half < clip.left)
+        assertEquals("about half left at the top", half, middle + half - clip.top, 0.5)
+    }
+
     @Test fun widePhoto_fittedOnTallPaper_turnedSideways() {
         val side = Placement.sides(listOf(SourceSize(3000.0, 2000.0)), PrintSettings(), 600).single()
         val t = side.cells[0].transform

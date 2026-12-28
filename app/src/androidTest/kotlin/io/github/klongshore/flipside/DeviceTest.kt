@@ -130,6 +130,26 @@ class DeviceTest {
         assertTrue("a page to the edge clears the margin", left(2f) in 17..30)
     }
 
+    @Test fun testSheet_drawnForThePrinter_hasThreeEqualLinesOnEverySide() {
+        for (paper in listOf(PaperSize.LETTER, PaperSize.A4)) {
+            val file = io.github.klongshore.flipside.print.TestPages.twoSided(File(context.cacheDir, "sheet-$paper.pdf"), paper)
+            val s = PrintSettings(paper = paper, duplex = Duplex.LONG_EDGE, scaling = Scaling.ACTUAL)
+            val drawn = io.github.klongshore.flipside.print.PdfSource(file).use { io.github.klongshore.flipside.print.BitmapRenderer.preview(it, Placement.sides(it.sizes, s, 300)[0], true) }
+            File(context.getExternalFilesDir("shots"), "sheet-$paper.png").outputStream().use { drawn.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            val deep = 200 // 17 mm, just past the last line.
+            val x = drawn.width / 8; val y = drawn.height * 9 / 10 // Clear of the words and the arrow.
+            val sides = mapOf(
+                "left" to List(deep) { drawn.getPixel(it, y) }, "right" to List(deep) { drawn.getPixel(drawn.width - 1 - it, y) },
+                "top" to List(deep) { drawn.getPixel(x, it) }, "bottom" to List(deep) { drawn.getPixel(x, drawn.height - 1 - it) })
+            for ((side, pixels) in sides) {
+                val ink = mutableListOf<Int>(); var before = 0
+                for (dark in pixels.map { 255 - Color.red(it) }) { if (dark > 0) { if (before == 0) ink += 0; ink[ink.size - 1] += dark }; before = dark }
+                assertEquals("$paper $side lines, ink $ink", 3, ink.size)
+                assertTrue("$paper $side ink $ink", ink.min() > ink.max() * 0.7)
+            }
+        }
+    }
+
     @Test fun homeScreen_opened_showsThePrinterIsReady() {
         await("Ready"); shot("home")
     }
